@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261130205356">
+<meta name="build" content="20261130205411">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大阪京都跨年行程</title>
 <meta name="description" content="2026/12/29 – 2027/1/3 大阪・京都跨年六天五夜行程">
@@ -1155,7 +1155,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
   });
 })();
 </script>
-<script src="story.js?v=20261130205356"></script>
+<script src="story.js?v=20261130205411"></script>
 <script>
 // Home-screen copies on iPhone keep an old page; check for a newer build whenever the app opens or comes back.
 (() => {
@@ -1167,7 +1167,13 @@ footer small { letter-spacing: .3em; font-size: 12px; }
     try {
       const html = await (await fetch(location.pathname + "?b=" + Date.now(), { cache: "no-store" })).text();
       const m = html.match(/<meta name="build" content="([^"]+)"/);
-      if (m && m[1] !== mine) location.reload();
+      if (m && m[1] !== mine) {
+        // Load the new build by a fresh URL so the cache can't hand back the old page, and try each build only once.
+        let tried = null; try { tried = sessionStorage.getItem("reloaded-for"); } catch {}
+        if (tried === m[1]) return;
+        try { sessionStorage.setItem("reloaded-for", m[1]); } catch {}
+        location.replace(location.pathname + "?b=" + m[1] + location.hash);
+      }
     } catch {} finally { busy = false; }
   }
   addEventListener("load", check);
