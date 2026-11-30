@@ -244,6 +244,33 @@ main { max-width: 980px; margin: 0 auto; padding: 40px 16px 24px; }
   .ticket .tm { font-size: 34px; }
 }
 
+/* hot food + routes + notices */
+.hot { border-color: rgba(255,120,80,.35); background: linear-gradient(135deg, rgba(255,120,80,.12), rgba(255,255,255,.03)); }
+.hot .t { color: #ffb08a; }
+.flame { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #ffd2bf; background: rgba(255,120,80,.22); border: 1px solid rgba(255,120,80,.45); padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.card p .alt { display: block; margin-top: 4px; }
+.routes { padding: 56px 0 8px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; }
+.rt { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); padding: 18px 20px; margin-bottom: 12px; }
+.rt h3 { margin: 0 0 8px; font-size: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.rt h3 .d { font-family: var(--latin); color: var(--gold-2); font-weight: 600; font-size: 17px; }
+.rt .transit { margin-top: 4px; --c1: var(--gold); }
+.rt p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.rt p b { color: var(--ink); }
+.ntc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ntc { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); padding: 18px 20px; }
+.ntc h3 { margin: 0 0 8px; font-size: 16px; }
+.ntc ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.ntc li { margin-bottom: 4px; }
+.ntc li b { color: var(--ink); }
+.ntc.warn { border-color: rgba(230,57,70,.45); background: linear-gradient(135deg, rgba(230,57,70,.16), rgba(255,255,255,.03)); }
+.choice.three { grid-template-columns: repeat(3, 1fr); }
+.opt.c { background: linear-gradient(160deg, #1fa2ff 0%, #12d8a8 50%, #0b3a4a 100%); }
+.opt .x { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.75); }
+.sources { font-size: 12px; color: var(--muted); padding: 24px 0 0; border-top: 1px solid var(--glass-line); margin-top: 32px; }
+.sources a { color: var(--muted); }
+.sources summary { cursor: pointer; letter-spacing: .2em; }
+@media (max-width: 720px) { .ntc-grid, .choice.three { grid-template-columns: 1fr; } }
+
 /* tips */
 .tips { padding: 56px 0 24px; border-top: 1px solid var(--glass-line); }
 .tips .ch-head .place { color: var(--gold); }
@@ -316,7 +343,8 @@ footer small { letter-spacing: .3em; font-size: 12px; }
     <a href="#d4">1/1 初詣</a>
     <a href="#d5">1/2 環球</a>
     <a href="#d6">1/3 回台</a>
-    <a href="#tips">提醒</a>
+    <a href="#routes">交通</a>
+    <a href="#tips">注意事項</a>
   </div>
 </nav>
 
@@ -370,12 +398,9 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       </div>
       <div class="cards">
         <div class="card reveal"><div class="t">09:20</div><div><h3>桃園 T1 起飛</h3><p>星宇航空 JX822</p></div></div>
-        <div class="card reveal"><div class="t">12:50</div><div><h3>抵達關西機場 T1</h3><p>先到東急 Stay 大阪本町 check-in</p></div></div>
-        <div class="card reveal"><div class="t zh">晚上</div><div><h3>心齋橋・道頓堀</h3><p>逛街、吃晚餐，從飯店走路就到</p></div></div>
-      </div>
-      <div class="transit reveal">
-        <span class="label">ROUTE</span>
-        <span class="stop">關西機場</span><span class="arrow">→</span><span class="stop">南海電鐵・難波</span><span class="arrow">→</span><span class="stop">地鐵・本町</span><span class="dur">約 1 小時</span>
+        <div class="card reveal"><div class="t">12:50</div><div><h3>抵達關西機場 T1</h3><p>入境後搭南海電鐵到難波，再轉御堂筋線到本町，先放行李</p></div></div>
+        <div class="card reveal"><div class="t zh">傍晚</div><div><h3>心齋橋筋・道頓堀散步</h3><p>從本町沿御堂筋往南走約 15–20 分鐘，或搭御堂筋線一站到心齋橋</p></div></div>
+        <div class="card hot reveal"><div class="t zh">晚餐</div><div><h3>大阪燒：美津の / 福太郎<span class="flame">🔥 排隊名店</span></h3><p>道頓堀・千日前一帶的人氣大阪燒，晚餐時段要排，早點去<span class="alt">飯後甜點：りくろーおじさん 現烤起司蛋糕（なんば本店）</span></p></div></div>
       </div>
     </div>
   </section>
@@ -389,16 +414,15 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       <div class="ch-head reveal">
         <div class="place">京都</div>
         <h2>京都一日遊</h2>
-        <p class="lede">從千本鳥居一路走到年末的錦市場。</p>
+        <p class="lede">從千本鳥居一路走到年末的錦市場。年底店家多半營業，是京都最適合吃的一天。</p>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t zh">早上</div><div><h3>伏見稻荷大社</h3><p>越早去人越少，鳥居才拍得到空景</p></div></div>
-        <div class="card reveal"><div class="t zh">中午</div><div><h3>清水寺・二年坂・三年坂</h3><p>石板坡道邊走邊吃</p></div></div>
-        <div class="card reveal"><div class="t zh">下午</div><div><h3>祇園・花見小路 → 錦市場</h3><p>年底錦市場會擠滿買年菜的人，很有過年氣氛</p></div></div>
-      </div>
-      <div class="transit reveal">
-        <span class="label">ROUTE</span>
-        <span class="stop">本町</span><span class="arrow">→</span><span class="stop">地鐵・淀屋橋</span><span class="arrow">→</span><span class="stop">京阪電車</span><span class="dur">伏見稻荷、祇園四條都有站</span>
+        <div class="card reveal"><div class="t">07:30</div><div><h3>出發 → 伏見稻荷大社</h3><p>越早去人越少，鳥居才拍得到空景。8 點前到最理想</p></div></div>
+        <div class="card hot reveal"><div class="t zh">早餐</div><div><h3>伏見稻荷 OICY ビレッジ<span class="flame">🔥 2026 新開</span></h3><p>稻荷參道旁的新美食村，1 樓美食街有鳥貴族的 TORIKI BURGER<span class="alt">稻荷參道的店家大多 17–18 點就收，早上逛剛好</span></p></div></div>
+        <div class="card reveal"><div class="t zh">中午</div><div><h3>清水寺・二年坂・三年坂</h3><p>京阪伏見稻荷站搭到清水五条站，再走上坡約 20 分鐘</p></div></div>
+        <div class="card hot reveal"><div class="t zh">邊走邊吃</div><div><h3>鶴屋長生 產寧坂店・清水 京あみ<span class="flame">🔥 SNS 熱門</span></h3><p>鶴屋長生的粉紅雲朵甜點常排隊；京あみ只做外帶，列動得快</p></div></div>
+        <div class="card reveal"><div class="t zh">下午</div><div><h3>祇園・花見小路 → 錦市場</h3><p>年底錦市場會擠滿買年菜的人，很有過年氣氛。店家傍晚就陸續收攤，別拖太晚</p></div></div>
+        <div class="card hot reveal"><div class="t zh">晚餐</div><div><h3>本家第一旭 三條河原町店<span class="flame">🔥 2026 新店</span></h3><p>京都車站前那家天天大排長龍的拉麵，2026 年 2 月在三條河原町開了直營店，就在錦市場旁邊</p></div></div>
       </div>
     </div>
   </section>
@@ -415,24 +439,31 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <p class="lede">白天吃排隊名店，下午補眠，晚上撐到 2027。</p>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t zh">中午</div><div><h3>燃えよ麺助</h3><p>在福島，梅田旁邊一站。要排隊，建議開店前就到</p></div></div>
-        <div class="card reveal"><div class="t zh">下午</div><div><h3>回飯店休息</h3><p>晚上要撐到半夜，先補眠</p></div></div>
-        <div class="card reveal"><div class="t">00:00</div><div><h3>跨年倒數，二選一</h3><p>除夕夜大阪、京都的電車通常會通宵加開，回得了飯店</p></div></div>
+        <div class="card hot reveal"><div class="t zh">中午</div><div><h3>燃えよ麺助<span class="flame">🔥 米其林拉麵</span></h3><p>在福島，梅田旁邊一站。要排隊，開店前就到<span class="alt">⚠ 年末營業日網路上查不到，出發前看官方 X 公告</span></p></div></div>
+        <div class="card reveal"><div class="t zh">下午</div><div><h3>回飯店補眠</h3><p>晚上要撐到半夜，先睡一下</p></div></div>
+        <div class="card reveal"><div class="t">00:00</div><div><h3>跨年，三選一</h3><p>除夕夜大阪、京都的電車通常會通宵加開，以官方公告為準</p></div></div>
       </div>
-      <div class="choice">
+      <div class="choice three">
         <div class="opt a reveal">
           <div class="glyph">賑</div>
           <div class="k">Option A</div>
-          <h3>道頓堀倒數</h3>
-          <p>離飯店近，最輕鬆，整條街一起倒數</p>
-          <div><span class="pill">熱鬧</span><span class="pill">走路回飯店</span></div>
+          <h3>道頓堀・戎橋</h3>
+          <p>離飯店近，走路就回得去。人潮會擠在戎橋一帶</p>
+          <div class="x">注意：據 2026–27 旅遊指南，道頓堀沒有官方主辦的倒數活動，是大家自發聚集</div>
         </div>
         <div class="opt b reveal">
-          <div class="glyph">鐘</div>
+          <div class="glyph">火</div>
           <div class="k">Option B</div>
-          <h3>知恩院除夜之鐘</h3>
-          <p>回京都聽 108 響鐘聲，氣氛很棒，但要排很久，而且很冷</p>
-          <div><span class="pill">有氣氛</span><span class="pill">要穿暖</span></div>
+          <h3>京都・八坂神社 をけら詣り</h3>
+          <p>除夕夜在祇園參拜，取「をけら火」祈求平安，不用門票</p>
+          <div class="x">知恩院除夜之鐘今年要在 12/7–24 到現場買拝観券（¥3,000，只有 400 張），我們 12/29 才到，買不到</div>
+        </div>
+        <div class="opt c reveal">
+          <div class="glyph">花</div>
+          <div class="k">Option C</div>
+          <h3>USJ 跨年夜</h3>
+          <p>NO LIMIT! カウントダウン 2027，12/31 19:00 到 1/1 21:00 玩 26 小時，跨年有約 5,000 發煙火</p>
+          <div class="x">要另外買跨年專用票，官方說很快會賣完。選這個的話，1/2 就可以改排別的</div>
         </div>
       </div>
     </div>
@@ -447,13 +478,13 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       <div class="ch-head reveal">
         <div class="place">初詣</div>
         <h2>初詣＋悠閒日</h2>
-        <p class="lede">新年第一天，睡飽再出門。</p>
+        <p class="lede">新年第一天，睡飽再出門。很多店休息，排輕鬆一點。</p>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t zh">上午</div><div><h3>初詣：住吉大社 或 大阪天滿宮</h3><p>二選一，參拜、抽籤、買御守</p></div></div>
-        <div class="card reveal"><div class="t zh">下午</div><div><h3>大阪城</h3><p>在城外公園散步</p></div></div>
+        <div class="card reveal"><div class="t zh">上午</div><div><h3>初詣：住吉大社 或 大阪天滿宮</h3><p>住吉大社是大阪初詣人最多的神社，參道有攤販，氣氛最好；天滿宮旁邊就是天神橋筋商店街，比較好安排午餐</p></div></div>
+        <div class="card reveal"><div class="t zh">下午</div><div><h3>大阪城公園</h3><p>在城外公園和護城河邊散步<span class="alt">⚠ 天守閣年底年初通常休館，元旦可能進不去，出發前確認</span></p></div></div>
+        <div class="card reveal"><div class="t zh">晚上</div><div><h3>梅田・百貨公司福袋</h3><p>元旦起不少百貨公司開始賣福袋（以各店公告為準），想逛的話晚上去梅田</p></div></div>
       </div>
-      <div class="note reveal">元旦很多店不開，這天排輕鬆一點剛好。</div>
     </div>
   </section>
 
@@ -469,14 +500,11 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <p class="lede">新年連假人一定很多，要提早到園區等開園。</p>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t zh">開園前</div><div><h3>提早到園區排隊</h3><p>開園後先衝最熱門的設施</p></div></div>
-        <div class="card reveal"><div class="t zh">全天</div><div><h3>環球影城</h3><p>任天堂區、哈利波特區</p></div></div>
+        <div class="card reveal"><div class="t zh">開園前</div><div><h3>提早到園區排隊</h3><p>一進園先處理任天堂世界的入場</p></div></div>
+        <div class="card hot reveal"><div class="t zh">必玩</div><div><h3>超級任天堂世界・大金剛礦車<span class="flame">🔥 熱門</span></h3><p>人多的日子要有「區域入場確約券」或用 App 拿「整理券／抽選券」才進得去，整理券可能很早就發完</p></div></div>
+        <div class="card reveal"><div class="t zh">全天</div><div><h3>哈利波特區・其他設施</h3><p>可以搭配快速通關</p></div></div>
       </div>
-      <div class="transit reveal">
-        <span class="label">ROUTE</span>
-        <span class="stop">本町</span><span class="arrow">→</span><span class="stop">地鐵・西九條</span><span class="arrow">→</span><span class="stop">JR・環球城</span><span class="dur">約 30 分鐘</span>
-      </div>
-      <div class="callout reveal"><b>先買好：</b>快速通關（Express Pass）早點買；要去任天堂區的話，整理券也要先搞定。</div>
+      <div class="callout reveal"><b>先買好：</b>門票只能線上買，現場不賣。快速通關（Express Pass 4／7）每人約 ¥21,800 起，含時段指定的大金剛礦車，越晚買越容易賣完。</div>
     </div>
   </section>
 
@@ -492,27 +520,106 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <p class="lede">這天剛好碰上新年假期的收假人潮，時間抓寬一點。</p>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t">07:45</div><div><h3>離開飯店</h3><p>行李前一晚先收好</p></div></div>
+        <div class="card reveal"><div class="t">07:45</div><div><h3>退房出發</h3><p>行李前一晚先收好</p></div></div>
+        <div class="card reveal"><div class="t">~09:00</div><div><h3>抵達三宮 → 前往 T2</h3><p>國際線在第 2 航廈。從三宮可以直接搭神姫巴士到「T2 のりば」，或搭 Port Liner 到神戶空港站，再走到 T2</p></div></div>
         <div class="card reveal"><div class="t">11:30</div><div><h3>神戶機場 T2 起飛</h3><p>星宇航空 JX835，13:50 抵達桃園 T1</p></div></div>
       </div>
-      <div class="transit reveal">
-        <span class="label">ROUTE</span>
-        <span class="stop">地鐵・梅田</span><span class="arrow">→</span><span class="stop">阪神電車・三宮</span><span class="arrow">→</span><span class="stop">Port Liner・神戶空港</span><span class="dur">約 1 小時 15 分</span>
-      </div>
-      <div class="callout reveal"><b>⚠ 注意：</b>是從<b>神戶機場第 2 航廈（T2）</b>出發，不是關西機場！</div>
+      <div class="callout reveal"><b>⚠ 注意：</b>是從<b>神戶機場第 2 航廈（T2）</b>出發，不是關西機場！Port Liner 的神戶空港站直通的是第 1 航廈，到 T2 還要再移動，時間要算進去。</div>
+    </div>
+  </section>
+
+  <section class="routes" id="routes">
+    <div class="ch-head reveal">
+      <div class="place">交通</div>
+      <h2>交通路線</h2>
+      <p class="lede">飯店在本町，御堂筋線、中央線、四橋線三線交會，去哪都方便。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>關西機場 → 本町（飯店）<span class="d">約 60–70 分</span></h3>
+      <div class="transit"><span class="stop">南海 關西空港</span><span class="arrow">→</span><span class="stop">難波</span><span class="arrow">→</span><span class="stop">御堂筋線 なんば</span><span class="arrow">→</span><span class="stop">本町（2 站）</span></div>
+      <p>南海有特急 <b>Rapi:t</b>（全車指定席，要另外買特急券）和便宜的空港急行，兩種都可以。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>本町 → 伏見稻荷 → 清水 → 祇園（京都）<span class="d">約 60 分</span></h3>
+      <div class="transit"><span class="stop">御堂筋線 本町</span><span class="arrow">→</span><span class="stop">淀屋橋</span><span class="arrow">→</span><span class="stop">京阪 伏見稲荷</span><span class="arrow">→</span><span class="stop">清水五条</span><span class="arrow">→</span><span class="stop">祇園四条</span></div>
+      <p><b>注意：</b>京阪特急不停伏見稲荷站。從淀屋橋搭準急、普通，或搭特急到丹波橋再轉車。回程從祇園四条搭京阪回淀屋橋。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>本町 → 福島（燃えよ麺助）<span class="d">約 15 分</span></h3>
+      <div class="transit"><span class="stop">御堂筋線 本町</span><span class="arrow">→</span><span class="stop">梅田</span><span class="arrow">→</span><span class="stop">JR 大阪</span><span class="arrow">→</span><span class="stop">JR 福島（1 站）</span></div>
+      <p>從梅田走到福島也只要 10 分鐘左右。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>本町 → 初詣<span class="d">約 20–30 分</span></h3>
+      <div class="transit"><span class="stop">御堂筋線 なんば</span><span class="arrow">→</span><span class="stop">南海本線 住吉大社</span></div>
+      <div class="transit"><span class="stop">本町</span><span class="arrow">→</span><span class="stop">谷町線／堺筋線 南森町</span><span class="arrow">→</span><span class="stop">大阪天滿宮</span></div>
+      <p>大阪城：本町搭<b>中央線</b>到谷町四丁目或森ノ宮，不用轉車。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>本町 → 環球影城<span class="d">約 30 分</span></h3>
+      <div class="transit"><span class="stop">中央線 本町</span><span class="arrow">→</span><span class="stop">弁天町</span><span class="arrow">→</span><span class="stop">JR 環狀線 西九条</span><span class="arrow">→</span><span class="stop">JR ゆめ咲線 ユニバーサルシティ</span></div>
+      <p>有些 JR 列車會從大阪站直通環球城站，不用在西九条轉車。</p>
+    </div>
+
+    <div class="rt reveal">
+      <h3>本町 → 神戶機場 T2<span class="d">約 75–90 分</span></h3>
+      <div class="transit"><span class="stop">御堂筋線 梅田</span><span class="arrow">→</span><span class="stop">阪神本線 神戸三宮</span><span class="arrow">→</span><span class="stop">神姫巴士 T2 のりば（¥340）</span></div>
+      <div class="transit"><span class="stop">或 Port Liner 三宮</span><span class="arrow">→</span><span class="stop">神戸空港站</span><span class="arrow">→</span><span class="stop">移動到 T2</span></div>
+      <p>收假日人多，07:45 從飯店出發，大約 9 點會到 T2。</p>
     </div>
   </section>
 
   <section class="tips" id="tips">
     <div class="ch-head reveal">
       <div class="place">出発前</div>
-      <h2>出發前提醒</h2>
+      <h2>注意事項</h2>
     </div>
-    <div class="tip-grid">
-      <div class="tip reveal"><div class="seal">麺</div><h3>燃えよ麺助營業日</h3><p>年末年始的營業日還查不到確定資料，出發前看官方 X（Twitter）的公告。12/31 沒開的話，可以跟 12/29 晚上或 12/30 對調。</p></div>
-      <div class="tip reveal"><div class="seal">券</div><h3>環球門票要先買</h3><p>門票是指定日期的，日期確定了就早點買，快速通關一起處理。</p></div>
-      <div class="tip reveal"><div class="seal">空</div><h3>回程是神戶機場</h3><p>1/3 早上 7:45 出發，別跑去關西機場。</p></div>
+    <div class="ntc-grid">
+      <div class="ntc warn reveal"><h3>🎟 一定要先處理</h3><ul>
+        <li><b>環球門票</b>：只能線上買，日期指定</li>
+        <li><b>Express Pass</b>：連假容易賣完，越早越好</li>
+        <li><b>USJ 跨年票</b>（如果選 C）：官方說很快會賣完</li>
+        <li><b>燃えよ麺助</b>：12/31 有沒有開，看官方 X 公告；沒開就跟 12/29 晚上或 12/30 對調</li>
+      </ul></div>
+      <div class="ntc reveal"><h3>🎍 年末年始</h3><ul>
+        <li><b>1/1–1/3</b> 很多餐廳、小店休息，熱門店先查營業日</li>
+        <li>除夕電車加開班次以 JR、京阪、大阪地鐵公告為準</li>
+        <li>初詣人潮很多，參拜可能要排很久，香油錢準備零錢</li>
+        <li>大阪城天守閣年底年初通常休館</li>
+      </ul></div>
+      <div class="ntc reveal"><h3>🚃 交通</h3><ul>
+        <li>手機加 <b>ICOCA</b> 或用 Apple Pay 的 Suica，地鐵、JR、京阪、阪神、Port Liner 都能刷</li>
+        <li>京阪特急不停伏見稻荷站</li>
+        <li>回程是<b>神戶 T2</b>，不是關西機場</li>
+      </ul></div>
+      <div class="ntc reveal"><h3>🧥 天氣與其他</h3><ul>
+        <li>年底關西白天大約 5–10°C，晚上更冷；跨年在戶外要穿厚外套、戴手套</li>
+        <li>入境前先填好 <b>Visit Japan Web</b></li>
+        <li>神社參拜和小店常常只收現金，身上帶一些日幣</li>
+      </ul></div>
     </div>
+
+    <details class="sources">
+      <summary>資料來源（2026/11 查詢）</summary>
+      <ul>
+        <li><a href="https://www.chion-in.or.jp/special/joya" target="_blank" rel="noopener">知恩院 除夜の鐘（公式）</a></li>
+        <li><a href="https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027" target="_blank" rel="noopener">USJ NO LIMIT! カウントダウン 2027（公式）</a></li>
+        <li><a href="https://www.usj.co.jp/company/news/2026/0928/" target="_blank" rel="noopener">USJ 2026/9/28 新聞稿</a></li>
+        <li><a href="https://l-tike.com/leisure/usj_expresspass/" target="_blank" rel="noopener">USJ Express Pass（L-tike）</a></li>
+        <li><a href="https://www.trvlogue.com/ja/universal-studios-japan-tickets-guide" target="_blank" rel="noopener">USJ 門票指南</a></li>
+        <li><a href="https://watabi.org/articles/osaka-new-year-guide" target="_blank" rel="noopener">大阪年末年始指南</a></li>
+        <li><a href="https://www.city.kobe.lg.jp/a74227/836427568947.html" target="_blank" rel="noopener">神戶市 機場交通</a></li>
+        <li><a href="https://nippon-tabi.net/fushimi-inari-tabearuki/" target="_blank" rel="noopener">伏見稲荷 食べ歩き 2026</a></li>
+        <li><a href="https://www.triplover.jp/gourmet/615/" target="_blank" rel="noopener">祇園・清水寺 食べ歩き 2026</a></li>
+        <li><a href="https://osumituki.com/" target="_blank" rel="noopener">京都のお墨付き（本家第一旭 新店）</a></li>
+        <li><a href="https://retty.me/theme/100002201/" target="_blank" rel="noopener">なんば・心斎橋 お好み焼き 2026（Retty）</a></li>
+      </ul>
+    </details>
   </section>
 
 </main>
