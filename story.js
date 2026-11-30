@@ -9,7 +9,7 @@
         "三年後，大坂夏之陣爆發。道頓站在豐臣家那一邊，戰死在大坂城下，沒能看到運河完工。他的堂弟接手挖完，大阪人就用他的名字叫這條河：道頓堀。",
         "四百年後，這條河兩岸成了大阪最吵、最亮、最好吃的地方。大阪人說「吃到破產（食い倒れ）」，說的就是這裡。",
       ],
-      see: ["戎橋上的固力果跑跑人看板，從 1935 年掛到現在，換過好幾代", "會動的巨大螃蟹、河豚、章魚燒招牌", "沿著河邊的步道走一段，兩岸霓虹倒映在水上"],
+      see: ["戎橋上的固力果跑跑人看板，從 1935 年掛到現在，換過好幾代", "會動的巨大螃蟹、章魚燒招牌", "沿著河邊的步道走一段，兩岸霓虹倒映在水上"],
       fact: "1985 年阪神虎奪冠，球迷把肯德基爺爺的人像丟進道頓堀。這尊爺爺在河底躺了 24 年，2009 年才被撈上來。",
       tip: "在戎橋上拍固力果最經典；晚上 7 點後燈最亮。",
       thread: "記住 1615 這一年。道頓死在大坂城下。元旦那天，我們會走到那座城前面。",
@@ -204,6 +204,487 @@
       { n: "三本の箒", o: "炸魚薯條、奶油啤酒", w: "哈利波特區唯一的餐廳，英式料理，不能預約，中午入口會排人。", s: "https://happyell.co.jp/three-broomsticks", sn: "happyell", q: "三本の箒 USJ" },
     ],
   };
+  // What to look for at each stop, with a photo so it is easy to spot on site: [name, note, image, author, licence, source page].
+  const SEE = {
+ "dotonbori": [
+  [
+   "固力果跑跑人看板",
+   "戎橋旁大樓牆上，舉起雙手衝線的跑者。從 1935 年就在這裡，現在是 LED 版，晚上背景會變換。",
+   "dotonbori-0.jpg",
+   "Sakaori (talk)",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Neon_sign_of_Dotonbori_daytime.JPG"
+  ],
+  [
+   "戎橋",
+   "橫跨道頓堀的橋，拍固力果的最佳位置。大阪人暱稱它「ひっかけ橋」（搭訕橋）。",
+   "dotonbori-1.jpg",
+   "Martin Falbisoner",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg"
+  ],
+  [
+   "かに道楽 巨大螃蟹",
+   "螃蟹料理老店門口會動腳的巨大螃蟹招牌，道頓堀的地標之一。",
+   "dotonbori-2.jpg",
+   "Tokumeigakarinoaoshima",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Crab_sign_on_Kani_Doraku_Dotombori_honten_on_21st_October_2020.jpg"
+  ],
+  [
+   "くいだおれ太郎",
+   "戴眼鏡、敲鼓的小丑人偶，「吃到破產」的代言人，站在中座くいだおれ大樓門口。",
+   "dotonbori-3.jpg",
+   "そらみみ",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Kuidaore_Taro_in_Dotombori_at_night.jpg"
+  ],
+  [
+   "法善寺 水掛不動",
+   "從道頓堀轉進小巷就到。整尊不動明王長滿青苔，舀水潑在佛像上許願。",
+   "dotonbori-4.jpg",
+   "Kok Leng Yeo from Singapore, Singapore",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Flickr_-_yeowatzup_-_Mizukake_Fudo,_Hozen_Temple,_Osaka,_Japan.jpg"
+  ]
+ ],
+ "fushimi": [
+  [
+   "樓門",
+   "參道盡頭的朱紅大門，1589 年豐臣秀吉為祈求母親病癒捐建。",
+   "fushimi-0.jpg",
+   "Jakub Hałun",
+   "CC BY 4.0",
+   "https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine_Tower_Gate,_Kyoto,_20240818_1339_4402.jpg"
+  ],
+  [
+   "千本鳥居",
+   "本殿後方兩排並行的鳥居隧道，伏見稻荷最經典的畫面。",
+   "fushimi-1.jpg",
+   "Luka Peternel",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Fushimi-Inari-Shrine-Senbon-Torii-2016-Luka-Peternel.jpg"
+  ],
+  [
+   "狐狸石像",
+   "境內到處都是，嘴裡叼著鑰匙、稻穗或寶珠。狐狸是稻荷神的使者。",
+   "fushimi-2.jpg",
+   "Jakub Hałun",
+   "CC BY 4.0",
+   "https://commons.wikimedia.org/wiki/File:Inari_fox_statue,_Fushimi_Inari,_Kyoto,_20240818_1452_4563.jpg"
+  ],
+  [
+   "おもかる石",
+   "奧社奉拜所旁。許願後抬起石燈籠頂端的圓石，比預期輕，願望就會實現。",
+   "fushimi-3.jpg",
+   "そらみみ",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:%E2%80%9COmokaruishi%E2%80%9D_(Heavy-Light_Stone)_at_Fushimi_Inari_Grand_Shrine.JPG"
+  ],
+  [
+   "四ツ辻",
+   "稻荷山半山腰的岔路口，往下可以眺望京都市區。",
+   "fushimi-4.jpg",
+   "myself",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:View_on_Fushimi_on_Fushimi_Inari-taisha2.jpg"
+  ],
+  [
+   "狐狸臉繪馬",
+   "狐狸臉形狀的繪馬，大家在上面畫表情、寫願望，可以買一個自己畫。",
+   "fushimi-5.jpg",
+   "Chi King",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Fushimi_Inaritaisya_%E4%BC%8F%E8%A6%8B%E7%A8%BB%E8%8D%B7%E5%A4%A7%E7%A4%BE_(KYOTO-JAPAN)_(4950798573).jpg"
+  ]
+ ],
+ "kiyomizu": [
+  [
+   "仁王門",
+   "清水寺的正門，整座塗成朱紅色，京都人也叫它「赤門」。",
+   "kiyomizu-0.jpg",
+   "DXR",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Nio-mon,_Kiyomizu-dera_Temple,_Kyoto,_West_view_20190416_2.jpg"
+  ],
+  [
+   "三重塔",
+   "高約 31 公尺，是日本最大級的三重塔。",
+   "kiyomizu-1.jpg",
+   "DXR",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Three-storied_Pagoda,_Kiyomizu-dera,_Kyoto,_Southeast_view_20190416_1.jpg"
+  ],
+  [
+   "清水舞台",
+   "本堂前伸出山崖的木造舞台，離地約 13 公尺。",
+   "kiyomizu-2.jpg",
+   "Martin Falbisoner",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg"
+  ],
+  [
+   "音羽之瀑",
+   "本堂下方的三道泉水，用長柄杓接水喝，只能選一道。",
+   "kiyomizu-3.jpg",
+   "Hu Totya",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Otowa_waterfall_at_Kiyomizu-dera.jpg"
+  ],
+  [
+   "西門",
+   "仁王門後方面向西邊的門，傍晚可以看夕陽落在京都市區。",
+   "kiyomizu-4.jpg",
+   "Don Ramey Logan",
+   "CC BY 4.0",
+   "https://commons.wikimedia.org/wiki/File:West_gate_(Sai-mon)_on_the_Kiyomizu-dera_temple_complex_Kyoto_Japan_by_Don_Ramey_Logan.jpg"
+  ]
+ ],
+ "sannenzaka": [
+  [
+   "產寧坂的石階",
+   "往清水寺方向的石階坡道，兩旁是老店。下坡看腳下。",
+   "sannenzaka-0.jpg",
+   "Andrea Schaffer from Sydney, Australia",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Sannenzaka_street,_Kyoto_(3811257874).jpg"
+  ],
+  [
+   "二寧坂",
+   "產寧坂往北接著的緩坡，兩旁是保存完整的町家。",
+   "sannenzaka-1.jpg",
+   "Basile Morin",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Pedestrian_road_with_pavements_and_paper_umbrellas,_Higashiyama-ku,_Kyoto,_Japan,_early_morning.jpg"
+  ],
+  [
+   "八坂之塔",
+   "法觀寺的五重塔。從八坂通往上看，是京都最經典的街景之一。",
+   "sannenzaka-2.jpg",
+   "National Museum of Science and Technolog",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:H%C5%8Dkan-ji_Yasaka_Pagoda,_Kyoto_(%E6%B3%95%E8%A6%B3%E5%AF%BA_%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94,_%E4%BA%AC%E9%83%BD),_circa_1900.jpg"
+  ],
+  [
+   "町家星巴克",
+   "二寧坂的星巴克開在百年町家裡，門口只掛暖簾，可以脫鞋上二樓榻榻米。",
+   "sannenzaka-3.jpg",
+   "Choi2451",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Starbucks_Coffee_Kyoto_Ninenzaka_Yasaka_Chaya.jpg"
+  ],
+  [
+   "石塀小路",
+   "二寧坂往北一點的小巷，石板路配石牆，傍晚點燈很有氣氛。",
+   "sannenzaka-4.jpg",
+   "ccfarmer",
+   "CC BY 3.0",
+   "https://commons.wikimedia.org/wiki/File:Ishibei-koji_Higashiyama,_Kyoto_-_panoramio.jpg"
+  ]
+ ],
+ "gion": [
+  [
+   "花見小路",
+   "兩旁是一間間茶屋的石板路，傍晚可能遇到趕去宴席的舞妓。",
+   "gion-0.jpg",
+   "Wikimedia Commons",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Wooden_and_bamboo_facades_of_dwellings_with_sudare_in_a_cobbled_street_of_Gion,_perspective_effect_with_vanishing_point,_Kyoto,_Japan.jpg"
+  ],
+  [
+   "一力亭",
+   "四條通和花見小路轉角，朱紅色的牆，忠臣藏故事的舞台。",
+   "gion-1.jpg",
+   "jit bag",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Ichiriki_entrance.jpg"
+  ],
+  [
+   "建仁寺 雙龍圖",
+   "法堂天花板上的兩條龍，2002 年為建寺 800 年畫的，抬頭看。",
+   "gion-2.jpg",
+   "Adam Jones from Kelowna, BC, Canada",
+   "CC BY-SA 2.0",
+   "https://commons.wikimedia.org/wiki/File:Detail_of_Twin_Dragons_Ceiling_Painting_-_by_Koizumi_Junsaku_-_Hodo_Hall_-_Kennin-ji_Zen_Temple_-_Kyoto_-_Japan_(47928781786).jpg"
+  ],
+  [
+   "白川 巽橋",
+   "白川上的小石橋，柳樹配茶屋，祇園最多人拍照的地方之一。",
+   "gion-3.jpg",
+   "josef knecht",
+   "CC BY 3.0",
+   "https://commons.wikimedia.org/wiki/File:Kyoto,_Gion_-_panoramio_(1).jpg"
+  ],
+  [
+   "南座",
+   "四條大橋旁的歌舞伎劇場。12 月有「顏見世」公演，屋簷下掛滿演員名牌。",
+   "gion-4.jpg",
+   "MichaelMaggs",
+   "CC BY-SA 2.5",
+   "https://commons.wikimedia.org/wiki/File:Minamiza_theatre,_Kyoto,_evening.jpg"
+  ]
+ ],
+ "nishiki": [
+  [
+   "錦市場的拱廊",
+   "頂上是彩色玻璃拱廊，一條不到 400 公尺的窄街。",
+   "nishiki-0.jpg",
+   "Pitan",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Nishiki_ichiba_kyoto.jpg"
+  ],
+  [
+   "錦天滿宮的鳥居",
+   "市場東端，石鳥居的兩端直接插進兩旁的大樓裡。",
+   "nishiki-1.jpg",
+   "Naokijp",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Nishiki_Tenman-gu,_Torii_Gate_01.jpg"
+  ],
+  [
+   "京漬物",
+   "木桶裝的各色醃菜，很多店可以試吃。",
+   "nishiki-2.jpg",
+   "collinox",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Tsukemono_shop_by_collinox_in_Nishiki_Ichiba,_Kyoto.jpg"
+  ],
+  [
+   "高湯玉子燒",
+   "現煎的厚玉子燒，咬下去會流出高湯。",
+   "nishiki-3.jpg",
+   "極地狐",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_(39394233682).jpg"
+  ]
+ ],
+ "yasaka": [
+  [
+   "西樓門",
+   "四條通盡頭的朱紅大門，八坂神社最常被拍的一面。",
+   "yasaka-0.jpg",
+   "DXR",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg"
+  ],
+  [
+   "舞殿",
+   "本殿前的舞台，屋簷下掛滿京都店家捐的燈籠，晚上全部點亮。",
+   "yasaka-1.jpg",
+   "KENPEI",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Yasaka-jinja_maidono.jpg"
+  ],
+  [
+   "本殿",
+   "本殿和拜殿蓋在同一個大屋頂下，叫「祇園造」，是國寶。",
+   "yasaka-2.jpg",
+   "Zairon",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Kyoto_Yasaka-jinja_Haupthalle_2.jpg"
+  ],
+  [
+   "美御前社",
+   "本殿旁供奉美之女神。旁邊的「美容水」，抹兩三滴在臉上。",
+   "yasaka-3.jpg",
+   "KENPEI",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Yasaka-jinja_utsukushigozensha.jpg"
+  ],
+  [
+   "をけら詣り",
+   "除夕晚上的をけら火儀式。",
+   "yasaka-4.jpg",
+   "tanohei",
+   "CC BY 3.0",
+   "https://commons.wikimedia.org/wiki/File:Okera1.jpg"
+  ],
+  [
+   "円山公園",
+   "八坂神社後面，京都最古老的公園。",
+   "yasaka-5.jpg",
+   "Spudgun67",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Mikihiko_Nagata_monument_-_Hyotan_Pond_Maruyama_Park_620-1_Hayashishita-cho_Higashiyama-ku_Kyoto_City.jpg"
+  ]
+ ],
+ "sumiyoshi": [
+  [
+   "反橋",
+   "一進門的朱紅太鼓橋，倒映在池裡剛好是一個圓。",
+   "sumiyoshi-0.jpg",
+   "そらみみ",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Sorihashi_Bridge_in_Sumiyoshi_Grand_Shrine.jpg"
+  ],
+  [
+   "住吉造的本殿",
+   "四座本殿都是國寶，屋頂是直線的，跟一般神社的曲線屋頂不一樣。",
+   "sumiyoshi-1.jpg",
+   "Saigen Jiro",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisha,_hongu-3%264_honden.jpg"
+  ],
+  [
+   "四角柱的住吉鳥居",
+   "柱子是四角形的，跟一般圓柱的鳥居不同，找找看。",
+   "sumiyoshi-2.jpg",
+   "Hirho",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Sumiyoshi-jinja_the_Ichi-no-Torii_Sumiyoshi_3-ch%C5%8Dme_Hakata-ku_Fukuoka_20241010.jpg"
+  ],
+  [
+   "五所御前的石頭",
+   "在石堆裡找寫著「五」「大」「力」的小石頭，收集三顆當護身符。",
+   "sumiyoshi-3.jpg",
+   "Wei-Te Wong from Taipei City, Taiwan, Re",
+   "CC BY-SA 2.0",
+   "https://commons.wikimedia.org/wiki/File:%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE_(48814532231).jpg"
+  ],
+  [
+   "石舞台",
+   "日本三大石舞台之一，祭典時在上面跳舞樂。",
+   "sumiyoshi-4.jpg",
+   "Saigen Jiro",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisha,_Ishi-butai.jpg"
+  ],
+  [
+   "阪堺電車",
+   "大阪唯一的路面電車，可以搭到住吉大社前。",
+   "sumiyoshi-5.jpg",
+   "m-louis .® from Osaka, Japan",
+   "CC BY-SA 2.0",
+   "https://commons.wikimedia.org/wiki/File:Hankai_Sumiyoshi_(8489307503).jpg"
+  ]
+ ],
+ "tenmangu": [
+  [
+   "生肖方位盤",
+   "表大門屋簷下，外圈是十二生肖。找找 2027 年的羊。",
+   "tenmangu-1.jpg",
+   "Kuribo",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Osaka_Tenmangu_Houiban.jpg"
+  ],
+  [
+   "撫牛",
+   "境內的牛像。摸牛的頭會變聰明，摸身上不舒服的地方會好轉。",
+   "tenmangu-2.jpg",
+   "Yanajin33",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:D%C3%B4my%C3%B4-ji-ten%27man-g%C3%BB_Shint%C3%B4_Shrine_-_Statue_of_a_cattle_-_%22Nade-ushi%22.jpg"
+  ],
+  [
+   "本殿",
+   "供奉學問之神菅原道真，考季會掛滿考生的繪馬。",
+   "tenmangu-3.jpg",
+   "nnh",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Osaka_Temmangu_honden.jpeg"
+  ],
+  [
+   "天神橋筋商店街",
+   "日本最長的商店街，大約 2.6 公里。",
+   "tenmangu-4.jpg",
+   "DVMG",
+   "CC BY 3.0",
+   "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_shopping_street_-_panoramio_(25).jpg"
+  ]
+ ],
+ "osakajo": [
+  [
+   "天守閣",
+   "1931 年大阪市民捐錢蓋的天守閣，屋簷上有金色的虎和鯱。",
+   "osakajo-0.jpg",
+   "DXR",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Osaka_Castle,_Keep_tower,_South_view_20190415_1.jpg"
+  ],
+  [
+   "蛸石",
+   "櫻門裡面的巨石，超過 100 噸，是城裡最大的石頭。",
+   "osakajo-1.jpg",
+   "Yanajin33",
+   "CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Sakuramon_Kyoseki2.jpg"
+  ],
+  [
+   "大手門",
+   "大阪城的正門，從谷町四丁目站走過來先到這裡。",
+   "osakajo-2.jpg",
+   "Spudgun67",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Otemon_Gate_-_2-2_Osakajo,_Chuo_Ward,_Osaka,_540-0002,_Japan.jpg"
+  ],
+  [
+   "極樂橋",
+   "城北邊的橋，從這裡看天守閣是最漂亮的角度之一。",
+   "osakajo-3.jpg",
+   "Takipoint123",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Osaka_Castle_and_Gokuraku-bashi_Bridge.jpg"
+  ],
+  [
+   "豐國神社",
+   "祭祀豐臣秀吉的神社，境內有秀吉的銅像。",
+   "osakajo-4.jpg",
+   "z tanuki",
+   "CC BY 3.0",
+   "https://commons.wikimedia.org/wiki/File:Hokoku_shrin_,_%E8%B1%8A%E5%9C%8B%E7%A5%9E%E7%A4%BE_-_panoramio.jpg"
+  ]
+ ],
+ "usj": [
+  [
+   "環球地球儀",
+   "入口前會轉的大地球儀，進園前先在這裡拍一張。",
+   "usj-0.jpg",
+   "Mr.henry yanayah",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Universal_Studio_Singapore.jpg"
+  ],
+  [
+   "超級任天堂世界入口",
+   "鑽過綠色水管就進入瑪利歐的世界。",
+   "usj-1.jpg",
+   "Martin Lewison",
+   "CC BY 2.0",
+   "https://commons.wikimedia.org/wiki/File:Entrance_to_Super_Nintendo_World.jpg"
+  ],
+  [
+   "碧奇公主城",
+   "任天堂世界中間的城堡，瑪利歐賽車的入口就在裡面。",
+   "usj-2.jpg",
+   "高砂の浦",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Peach%27s_Castle_Super_Nintendo_World_at_USJ_20220814.jpg"
+  ],
+  [
+   "霍格華茲城堡",
+   "哈利波特區的城堡，禁忌之旅在城堡裡面。",
+   "usj-3.jpg",
+   "Tokumeigakarinoaoshima",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan_(1).jpg"
+  ],
+  [
+   "活米村",
+   "雪白屋頂的魔法村，三本の箒和奶油啤酒都在這裡。",
+   "usj-4.jpg",
+   "Christophe95",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Hogsmeade_at_Universal_Studios_Japan_2.jpg"
+  ],
+  [
+   "大金剛區",
+   "2024 年底開幕的區域，瘋狂礦車在這裡。",
+   "usj-5.jpg",
+   "Avatar5991",
+   "CC BY-SA 4.0",
+   "https://commons.wikimedia.org/wiki/File:Entrance_to_Donkey_Kong_Country.jpg"
+  ]
+ ]
+};
   const NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一"];
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -243,7 +724,11 @@
       <article class="st-body">
         ${c.story.map((p, j) => `<p class="${j === 0 ? "first" : ""}">${esc(p)}</p>`).join("")}
         <h3>去了要看</h3>
-        <ul class="st-see">${c.see.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        ${SEE[c.id] ? `<div class="see-grid">${SEE[c.id].map(([t, d, img, a, l, pg]) => `
+          <figure class="see">
+            <button type="button" class="see-img" data-full="img/see/${img}" data-cap="${esc(t)}"><img src="img/see/${img}" alt="${esc(t)}" loading="lazy" width="640" height="427"></button>
+            <figcaption><b>${esc(t)}</b><span>${esc(d)}</span><a class="cr" href="${pg}" target="_blank" rel="noopener">© ${esc(a)} · ${esc(l)}</a></figcaption>
+          </figure>`).join("")}</div>` : `<ul class="st-see">${c.see.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`}
         <div class="st-box"><span class="lbl">小知識</span>${esc(c.fact)}</div>
         <div class="st-box tip"><span class="lbl">怎麼玩</span>${esc(c.tip)}</div>
         <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener">📍 在 Google 地圖打開</a>
@@ -273,10 +758,19 @@
       </nav>`;
     sheet.scrollTop = 0;
     sheet.querySelector(".st-close").onclick = close;
+    sheet.querySelectorAll(".see-img").forEach(b => b.addEventListener("click", () => zoom(b.dataset.full, b.dataset.cap)));
     sheet.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); go(+b.dataset.go); }));
     // preload the next photo so "下一章" opens instantly
     if (next) { const im = new Image(); im.src = `img/${next.id}.jpg`; }
   }
+  // tap a photo to see it large
+  const lb = document.createElement("div");
+  lb.className = "lightbox"; lb.hidden = true;
+  lb.innerHTML = '<img alt=""><p></p><span>點一下關閉</span>';
+  lb.addEventListener("click", () => { lb.hidden = true; });
+  document.body.appendChild(lb);
+  function zoom(src, cap) { lb.querySelector("img").src = src; lb.querySelector("p").textContent = cap; lb.hidden = false; }
+
   function go(i) {
     if (i < 0 || i >= CH.length) return;
     history.replaceState(history.state, "", "#s-" + CH[i].id);
