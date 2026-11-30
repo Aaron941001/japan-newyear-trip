@@ -158,6 +158,52 @@
     osakajo: ["Manish Prabhune", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Osaka_Castle_-_Japan.jpg"],
     usj: ["Leeyj0401", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hogwarts_in_Universal_Studios_Japan.jpg"],
   };
+  // Food near each chapter: name, what to order, why (with source), map query.
+  const EAT = {
+    dotonbori: [
+      { n: "たこ家道頓堀くくる 本店", o: "大顆章魚的「大たこ入りたこ焼き」", w: "1985 年在道頓堀起家，外皮鬆軟、裡面爛熟流心，週末會排隊。", s: "https://www.walkerplus.com/article/105925/", sn: "Walkerplus", q: "たこ家道頓堀くくる 本店" },
+      { n: "たこ焼道楽 わなか 千日前本店", o: "原味章魚燒", w: "在難波 Grand 花月旁邊，很多搞笑藝人愛吃，被稱為平民章魚燒代表。", s: "https://www.walkerplus.com/article/105925/", sn: "Walkerplus", q: "たこ焼道楽 わなか 千日前本店" },
+      { n: "551 蓬萊 本店", o: "豚まん（肉包）", w: "大阪人出差返鄉必買的肉包，本店就在難波，對面就是わなか。", s: "https://www.ekiten.jp/shop_6033775/review/", sn: "エキテン", q: "551蓬莱 本店" },
+    ],
+    fushimi: [
+      { n: "祢ざめ家", o: "稻荷壽司（いなり寿司）、烤鵪鶉", w: "1540 年創業的老店，屋號據說是豐臣秀吉取的。稻荷壽司加了麻籽，是伏見稻荷的招牌名物。10 點開門，賣完就收。", s: "https://rurubu.jp/andmore/spot/80027321", sn: "るるぶ", q: "祢ざめ家 伏見稲荷" },
+      { n: "伏見稻荷 OICY ビレッジ", o: "TORIKI BURGER", w: "參道旁 2026 年新開的美食村，早上就能吃。", s: "https://nippon-tabi.net/fushimi-inari-tabearuki/", sn: "nippon-tabi", q: "伏見稲荷 OICYビレッジ" },
+    ],
+    kiyomizu: [
+      { n: "奥丹 清水店", o: "湯豆腐套餐", w: "約 375 年歷史的湯豆腐老店，就在二年坂和三年坂交界，可以邊吃邊看庭園。可預約，只收現金。", s: "https://retty.me/restaurant/100000028500/", sn: "Retty", q: "奥丹 清水" },
+    ],
+    sannenzaka: [
+      { n: "奥丹 清水店", o: "湯豆腐套餐", w: "就在坂道上，清水寺逛完正好午餐。可預約，只收現金。", s: "https://retty.me/restaurant/100000028500/", sn: "Retty", q: "奥丹 清水" },
+      { n: "鶴屋長生 產寧坂店", o: "粉紅雲朵甜點", w: "2023 年開的新店，SNS 上很紅，常排隊。", s: "https://baja-bluet.com/kyoto-kiyomizu-temple-eat-walking/", sn: "baja-bluet", q: "鶴屋長生 産寧坂店" },
+    ],
+    gion: [
+      { n: "鍵善良房 四条本店", o: "葛切（くずきり），沾黑糖蜜", w: "江戶時代中期就在祇園做生意，葛切是招牌，以前還外送到祇園的茶屋和南座。", s: "https://tabelog.com/kyoto/A2601/A260301/26001887/", sn: "食べログ", q: "鍵善良房 四条本店" },
+    ],
+    nishiki: [
+      { n: "三木鶏卵", o: "高湯玉子燒（だし巻）", w: "在你面前一卷一卷煎，鬆軟、高湯味很濃。年底年初營業要先確認。", s: "https://rurubu.jp/andmore/spot/80026484", sn: "るるぶ", q: "三木鶏卵 錦市場" },
+      { n: "こんなもんじゃ", o: "豆乳甜甜圈", w: "京都豆腐店「藤野」的直營店，甜甜圈小小一顆、甜度低。", s: "https://rurubu.jp/andmore/article/18632", sn: "るるぶ", q: "こんなもんじゃ 錦市場" },
+      { n: "本家第一旭 三條河原町店", o: "醬油拉麵（晚餐）", w: "京都車站前排隊名店 2026 年 2 月開的直營店。", s: "https://osumituki.com/", sn: "京都のお墨付き", q: "本家第一旭 三条河原町" },
+    ],
+    yasaka: [
+      { n: "総本家にしんそば 松葉 本店", o: "鯡魚蕎麥麵（にしんそば）", w: "1861 年在南座旁開業，鯡魚蕎麥麵就是這家發明的。京都人除夕吃「年越蕎麥」，走路到八坂神社只要幾分鐘。", s: "https://serai.jp/gourmet/34671", sn: "サライ", q: "松葉 本店 にしんそば" },
+      { n: "鍵善良房 四条本店", o: "葛切", w: "在八坂神社西樓門走路 3 分鐘。", s: "https://tabelog.com/kyoto/A2601/A260301/26001887/", sn: "食べログ", q: "鍵善良房 四条本店" },
+    ],
+    sumiyoshi: [
+      { n: "住吉菓庵 喜久寿", o: "銅鑼燒", w: "1952 年創業，初詣期間一天可以賣到一萬個。", s: "https://www.walkerplus.com/article/172415/", sn: "Walkerplus", q: "住吉菓庵 喜久寿" },
+      { n: "いづもや", o: "鰻魚飯", w: "就在住吉大社斜對面的鰻魚老店。", s: "https://www.walkerplus.com/article/172415/", sn: "Walkerplus", q: "いづもや 住吉" },
+    ],
+    tenmangu: [
+      { n: "中村屋", o: "可樂餅（一個約 90 円）", w: "1955 年創業，天神橋筋商店街的排隊名店，回轉很快。", s: "https://www.mapple.net/article/5333/", sn: "まっぷる", q: "中村屋 天神橋 コロッケ" },
+    ],
+    osakajo: [
+      { n: "JO-TERRACE OSAKA", o: "咖啡、輕食、各式餐廳", w: "JR 大阪城公園站直通的餐飲設施，逛完城最方便。", s: "", sn: "", q: "JO-TERRACE OSAKA" },
+      { n: "ミライザ大阪城", o: "天守閣前的餐廳和伴手禮", w: "用舊陸軍廳舍改建，就在天守閣正前方。", s: "https://www.gltjp.com/ja/directory/item/13390/", sn: "GLTJP", q: "ミライザ大阪城" },
+    ],
+    usj: [
+      { n: "キノピオ・カフェ", o: "庫巴漢堡排、耀西義大利麵", w: "超級任天堂世界裡的餐廳，菜色全是遊戲角色。", s: "https://happyell.co.jp/kinopiocafe", sn: "happyell", q: "キノピオ・カフェ USJ" },
+      { n: "三本の箒", o: "炸魚薯條、奶油啤酒", w: "哈利波特區唯一的餐廳，英式料理，不能預約，中午入口會排人。", s: "https://happyell.co.jp/three-broomsticks", sn: "happyell", q: "三本の箒 USJ" },
+    ],
+  };
   const NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一"];
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -201,6 +247,15 @@
         <div class="st-box"><span class="lbl">小知識</span>${esc(c.fact)}</div>
         <div class="st-box tip"><span class="lbl">怎麼玩</span>${esc(c.tip)}</div>
         <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener">📍 在 Google 地圖打開</a>
+        ${EAT[c.id] ? `<h3>附近吃什麼</h3>
+        <div class="st-eat">${EAT[c.id].map(e => `
+          <div class="eat">
+            <b>${esc(e.n)}</b>
+            <span class="ord">點這個：${esc(e.o)}</span>
+            <p>${esc(e.w)}${e.s ? ` <a href="${e.s}" target="_blank" rel="noopener">來源：${esc(e.sn)} ↗</a>` : ""}</p>
+            <a class="eat-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}" target="_blank" rel="noopener">📍 地圖</a>
+          </div>`).join("")}</div>
+        <p class="st-note">年底到新年（12/31–1/3）很多店休息或縮短營業，出發前看各店公告。</p>` : ""}
         <div class="st-thread">
           <span class="knot"></span>
           <p>${esc(c.thread)}</p>
