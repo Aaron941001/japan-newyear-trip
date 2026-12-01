@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261130211220">
+<meta name="build" content="20261201083806">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大阪京都跨年行程</title>
 <meta name="description" content="2026/12/29 – 2027/1/3 大阪・京都跨年六天五夜行程">
@@ -383,13 +383,15 @@ main { max-width: 980px; margin: 0 auto; padding: 40px 16px 24px; }
 
 /* story: chapter sheet */
 html.story-open, html.story-open body { overflow: hidden; }
-.story {
+.st-sheet {
   position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   background: #0a0c1c; color: var(--ink);
   opacity: 0; transform: translateY(24px); transition: opacity .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1);
 }
-.story.in { opacity: 1; transform: none; }
-.story.still { transition: none; }
+.st-sheet.in { opacity: 1; transform: none; }
+.st-sheet[hidden], .lightbox[hidden] { display: none !important; }
+.st-sheet:not(.in) { pointer-events: none; }
+.st-sheet.still { transition: none; }
 .st-close {
   position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px));
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(10,12,28,.55); color: #fff; font-size: 18px; cursor: pointer;
@@ -399,14 +401,14 @@ html.story-open, html.story-open body { overflow: hidden; }
 .st-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .5s; }
 .st-hero { position: relative; height: min(72svh, 620px); min-height: 380px; overflow: hidden; }
 .st-hero img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: transform 7s cubic-bezier(.2,.6,.2,1); }
-.story.in .st-hero img { transform: scale(1); }
+.st-sheet.in .st-hero img { transform: scale(1); }
 .st-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,28,.35) 0%, transparent 28%, transparent 45%, rgba(10,12,28,.85) 80%, #0a0c1c 100%); }
 .st-head { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 26px; max-width: 680px; margin: 0 auto; }
 .st-ch { font-size: 12.5px; letter-spacing: .3em; color: var(--gold); opacity: 0; transform: translateY(12px); transition: .8s .25s; }
 .st-head h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 11vw, 72px); line-height: 1.08; margin: 8px 0 10px; text-wrap: balance; text-shadow: 0 4px 30px rgba(0,0,0,.5); opacity: 0; transform: translateY(16px); transition: .9s .4s; }
 .st-place { font-size: 15px; font-weight: 500; opacity: 0; transition: .9s .6s; }
 .st-place span { font-family: var(--jp); color: var(--muted); margin-left: 8px; font-size: 13px; }
-.story.in .st-ch, .story.in .st-head h2, .story.in .st-place { opacity: 1; transform: none; }
+.st-sheet.in .st-ch, .st-sheet.in .st-head h2, .st-sheet.in .st-place { opacity: 1; transform: none; }
 .st-body { max-width: 640px; margin: 0 auto; padding: 8px max(20px, env(safe-area-inset-left, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)); }
 .st-body p { font-family: var(--serif); font-weight: 600; font-size: 17.5px; line-height: 2; margin: 0 0 1.1em; color: #e9e3d8; }
 .st-body p.first::first-letter { float: left; font-size: 3.4em; line-height: .9; margin: .08em .1em 0 0; color: var(--gold); font-weight: 900; }
@@ -1215,7 +1217,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
   });
 })();
 </script>
-<script src="story.js?v=20261130211220"></script>
+<script src="story.js?v=20261201083806"></script>
 <script>
 // Home-screen copies on iPhone keep an old page; check for a newer build whenever the app opens or comes back.
 (() => {
@@ -1232,7 +1234,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         let tried = null; try { tried = sessionStorage.getItem("reloaded-for"); } catch {}
         if (tried === m[1]) return;
         try { sessionStorage.setItem("reloaded-for", m[1]); } catch {}
-        location.replace(location.pathname + "?b=" + m[1] + location.hash);
+        location.replace(location.pathname + "?b=" + m[1] + (location.hash.startsWith("#s-") ? "" : location.hash));
       }
     } catch {} finally { busy = false; }
   }

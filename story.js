@@ -702,10 +702,10 @@
 
   // ---------- the chapter sheet ----------
   const sheet = document.createElement("div");
-  sheet.className = "story"; sheet.hidden = true;
+  sheet.className = "st-sheet"; sheet.hidden = true;
   sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
   document.body.appendChild(sheet);
-  let openedHere = false, lastY = 0;
+  let lastY = 0;
 
   function render(i) {
     const c = CH[i], prev = CH[i - 1], next = CH[i + 1], cr = CREDIT[c.id];
@@ -771,60 +771,59 @@
   document.body.appendChild(lb);
   function zoom(src, cap) { lb.querySelector("img").src = src; lb.querySelector("p").textContent = cap; lb.hidden = false; }
 
+  // The sheet keeps the current chapter itself; it never touches the URL or history,
+  // because home-screen web apps on iPhone handle history unreliably.
+  let cur = -1;
   function go(i) {
     if (i < 0 || i >= CH.length) return;
-    history.replaceState(history.state, "", "#s-" + CH[i].id);
+    cur = i;
     sheet.classList.remove("in"); void sheet.offsetWidth;
     render(i); sheet.classList.add("in");
     try { navigator.vibrate && navigator.vibrate(8); } catch {}
   }
-  function open(i, fromLink) {
+  function open(i) {
     if (sheet.hidden) { lastY = scrollY; document.documentElement.classList.add("story-open"); }
-    openedHere = openedHere || fromLink;
+    cur = i;
     render(i); sheet.hidden = false;
     requestAnimationFrame(() => sheet.classList.add("in"));
   }
   function close() {
-    if (openedHere) { openedHere = false; history.back(); return; }
-    history.replaceState(null, "", location.pathname + location.search);
-    hide();
-  }
-  function hide() {
+    cur = -1;
     sheet.classList.remove("in"); sheet.hidden = true;
     document.documentElement.classList.remove("story-open");
     scrollTo(0, lastY);
   }
-  function route(fromLink) {
-    const m = location.hash.match(/^#s-([a-z]+)$/);
-    const i = m ? CH.findIndex(c => c.id === m[1]) : -1;
-    if (i >= 0) open(i, fromLink); else if (!sheet.hidden) hide();
-  }
-  document.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#s-"]');
-    if (!a || sheet.contains(a)) return;
-    e.preventDefault(); e.stopPropagation();
-    history.pushState({ story: 1 }, "", a.getAttribute("href"));
-    route(true);
-  }, true);
-  addEventListener("popstate", () => { openedHere = false; route(false); });
+  const idOf = href => CH.findIndex(c => "#s-" + c.id === href);
+  // Only real story links open a chapter; each one gets its own listener.
+  document.querySelectorAll('a[href^="#s-"]').forEach(a => {
+    if (sheet.contains(a)) return;
+    a.addEventListener("click", e => {
+      const i = idOf(a.getAttribute("href"));
+      if (i < 0) return;
+      e.preventDefault();
+      open(i);
+    });
+  });
+  // A shared link like …/#s-fushimi opens that chapter once, then the hash is cleared.
+  const start = idOf(location.hash);
+  if (start >= 0) { history.replaceState(null, "", location.pathname + location.search); open(start); }
   addEventListener("keydown", e => {
     if (sheet.hidden) return;
-    const i = CH.findIndex(c => location.hash === "#s-" + c.id);
     if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") go(i + 1);
-    if (e.key === "ArrowLeft") go(i - 1);
+    if (e.key === "ArrowRight") go(cur + 1);
+    if (e.key === "ArrowLeft") go(cur - 1);
   });
   // swipe sideways between chapters
-  let x0 = null, y0 = null;
-  sheet.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  // a quick, clearly sideways swipe changes chapter; taps and scrolls never do
+  let x0 = null, y0 = null, t0 = 0;
+  sheet.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
   sheet.addEventListener("touchend", e => {
-    if (x0 == null) return;
+    if (x0 == null || sheet.hidden) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-      const i = CH.findIndex(c => location.hash === "#s-" + c.id);
-      go(dx < 0 ? i + 1 : i - 1);
-    }
+    if (Date.now() - t0 < 600 && Math.abs(dx) > 90 && Math.abs(dy) < 40) go(dx < 0 ? cur + 1 : cur - 1);
   }, { passive: true });
   if (reduce) sheet.classList.add("still");
-  route(false);
 })();
