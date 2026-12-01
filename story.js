@@ -161,6 +161,7 @@
   // Food near each chapter: name, what to order, why (with source), map query.
   const EAT = {
     dotonbori: [
+      { n: "牛たん炭焼 YOSHIJI 心斎橋店", o: "炭烤牛舌（第一晚晚餐，先訂位 06-6121-6966）", w: "心齋橋站 6 號出口走路約 3 分鐘，平日 18:00 開到凌晨。沒位的話，備案是大阪站的利久。", s: "https://r.gnavi.co.jp/e5pp3e4k0000/", sn: "ぐるなび", q: "牛たん炭焼 YOSHIJI 心斎橋店" },
       { n: "たこ家道頓堀くくる 本店", o: "大顆章魚的「大たこ入りたこ焼き」", w: "1985 年在道頓堀起家，外皮鬆軟、裡面爛熟流心，週末會排隊。", s: "https://www.walkerplus.com/article/105925/", sn: "Walkerplus", q: "たこ家道頓堀くくる 本店" },
       { n: "たこ焼道楽 わなか 千日前本店", o: "原味章魚燒", w: "在難波 Grand 花月旁邊，很多搞笑藝人愛吃，被稱為平民章魚燒代表。", s: "https://www.walkerplus.com/article/105925/", sn: "Walkerplus", q: "たこ焼道楽 わなか 千日前本店" },
       { n: "551 蓬萊 本店", o: "豚まん（肉包）", w: "大阪人出差返鄉必買的肉包，本店就在難波，對面就是わなか。", s: "https://www.ekiten.jp/shop_6033775/review/", sn: "エキテン", q: "551蓬莱 本店" },
