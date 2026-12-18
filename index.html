@@ -473,6 +473,9 @@ html.story-open, html.story-open body { overflow: hidden; }
 /* shopping wishlist */
 .shop { padding: 56px 0 8px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: #f2a7bb; }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.shop-cat { margin: 28px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--c1); display: flex; align-items: center; gap: 12px; }
+.shop-cat::after { content: ""; flex: 1; height: 1px; background: var(--glass-line); }
+.shop-cat:first-of-type { margin-top: 8px; }
 .shop-card { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); overflow: hidden; transition: transform .35s, border-color .35s; }
 @media (hover: hover) { .shop-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c1) 60%, transparent); } }
 .shop-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
@@ -897,6 +900,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       <h2>想買清單</h2>
       <p class="lede">看到想買的先丟進來，逛街時照著找。</p>
     </div>
+    <h3 class="shop-cat reveal">💄 彩妝保養</h3>
     <div class="shop-grid">
       <div class="shop-card reveal">
         <img src="img/cezanne-cheek-02.svg" alt="CEZANNE cheek brush 02 腮紅" loading="lazy">
@@ -920,6 +924,25 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <h3>CEZANNE 提亮 2 號</h3>
           <p>幫朋友買 x1。トーンフィルターハイライト 02</p>
           <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/cle-de-peau-mattifying-veil.svg" alt="Clé de Peau Beauté 肌膚之鑰霧面款隔離" loading="lazy">
+        <div class="info">
+          <h3>肌膚之鑰 霧面款隔離</h3>
+          <p>Clé de Peau Beauté ヴォワールマティフィアンリサン（Pore-Refining Mattifying Veil）SPF25 PA++，修飾毛孔的霧面款（左邊那瓶，別拿成亮面款）</p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">💊 藥物</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/perack-t.svg" alt="ペラックT錠a 喉嚨痛藥" loading="lazy">
+        <div class="info">
+          <h3>ペラックT錠a 喉嚨痛藥 18錠</h3>
+          <p>第一三共，喉嚨痛／扁桃腺發炎用，不含嗜睡成分</p>
+          <span class="where">🛍 藥妝店</span>
         </div>
       </div>
     </div>
