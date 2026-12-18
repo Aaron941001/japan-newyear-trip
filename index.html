@@ -469,6 +469,18 @@ html.story-open, html.story-open body { overflow: hidden; }
 @media (min-width: 900px) { .st-body p { font-size: 18.5px; } }
 @media (prefers-reduced-motion: reduce) { .st-hero img { transform: none !important; } }
 
+
+/* shopping wishlist */
+.shop { padding: 56px 0 8px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: #f2a7bb; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.shop-card { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); overflow: hidden; transition: transform .35s, border-color .35s; }
+@media (hover: hover) { .shop-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c1) 60%, transparent); } }
+.shop-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.shop-card .info { padding: 14px 16px 16px; }
+.shop-card h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+.shop-card p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.shop-card .where { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--c1); background: rgba(242,167,187,.14); border: 1px solid rgba(242,167,187,.4); padding: 2px 10px; border-radius: 999px; }
+
 /* notices */
 .tips { padding: 56px 0 24px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: var(--gold); }
 .ntc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -530,7 +542,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
 @media (max-width: 720px) {
   main { padding-top: 24px; }
   .chapter { grid-template-columns: 1fr; gap: 4px; padding: 44px 0; scroll-margin-top: 8px; }
-  .logi, .routes, .tips, .rt { scroll-margin-top: 8px; }
+  .logi, .routes, .tips, .shop, .rt { scroll-margin-top: 8px; }
   .side { display: flex; align-items: flex-end; gap: 14px; }
   .big-num { font-size: 76px; position: static; }
   .side .when-big { position: static; margin: 0 0 8px; }
@@ -588,6 +600,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
     <a href="#d5" data-day="2027-01-02"><span class="k">伍</span><span class="l">1/2 環球</span></a>
     <a href="#d6" data-day="2027-01-03"><span class="k">陸</span><span class="l">1/3 回台</span></a>
     <a href="#routes"><span class="k">道</span><span class="l">交通</span></a>
+    <a href="#shop"><span class="k">買</span><span class="l">想買清單</span></a>
     <a href="#tips"><span class="k">注</span><span class="l">注意事項</span></a>
   </div>
 </nav>
@@ -693,14 +706,14 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=ちいかわもぐもぐ本舗+伏見店" target="_blank" rel="noopener">Mogumogu 伏見店</a></div></div></div>
         <div class="card reveal"><div class="t">10:30</div><div><h3>清水寺・二年坂・產寧坂</h3><p>京阪伏見稲荷站搭到清水五条站，再走上坡約 20 分鐘。年底人多，慢慢走</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=清水寺" target="_blank" rel="noopener">清水寺</a><a class="lk story" href="#s-kiyomizu">📖 清水寺的故事</a><a class="lk story" href="#s-sannenzaka">📖 三年坂的故事</a></div></div></div>
-        <div class="card reveal"><div class="t">12:00</div><div><h3>祇園・花見小路散步</h3><p>從清水寺一路下坡走過來，在花見小路慢慢散步看町家。京都八坂神社這次不排，大獅子留到 1/1 難波八阪神社看，省下的時間放寬給錦市場和寺町京極</p>
-          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=花見小路" target="_blank" rel="noopener">花見小路</a><a class="lk story" href="#s-gion">📖 祇園的故事</a></div></div></div>
+        <div class="card reveal"><div class="t">12:00</div><div><h3>祇園・花見小路散步</h3><p>從清水寺一路下坡走過來，在花見小路慢慢散步看町家。京都八坂神社這次不排，大獅子留到 1/1 難波八阪神社看，省下的時間放寬給錦市場和寺町京極。抹茶伴手禮順路買：祇園辻利祇園本店（花見小路附近）「つじりの里」「ぎおんの里」抹茶捲心餅乾，個包裝好分送，抹茶拿鐵粉也適合送朋友</p>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=花見小路" target="_blank" rel="noopener">花見小路</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=祇園辻利+祇園本店" target="_blank" rel="noopener">祇園辻利</a><a class="lk story" href="#s-gion">📖 祇園的故事</a></div></div></div>
         <div class="card hot reveal"><div class="t">12:40</div><div><h3>Chiikawa Land 京都四條河原町店<span class="flame">🐰 吉伊卡哇</span></h3><p>往錦市場的路上順路逛，不要逛到忘記 13:30 的雞蛋糕</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=ちいかわらんど+京都四条河原町店" target="_blank" rel="noopener">Chiikawa Land 京都店</a></div></div></div>
         <div class="card hot reveal"><div class="t">13:30</div><div><h3>ちいかわ寶寶雞蛋糕 京都錦店<span class="flame">🎂 抽選時段</span></h3><p>已申請 12/30 13:30 抽選，結果 12/21 公布；同行者也要用自己的 LINE 申請同一時段，一人一張、不可轉讓<span class="warn-line">⚠ 入場要出示手機畫面，截圖和列印不受理</span></p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=ちいかわベビーカステラ+京都錦店" target="_blank" rel="noopener">寶寶雞蛋糕錦店</a></div></div></div>
-        <div class="card hot reveal"><div class="t zh">午餐</div><div><h3>錦市場吃午餐（逛到 15:30）</h3><p>年底錦市場擠滿買年菜的人，很有過年氣氛。三木鶏卵玉子燒、こんなもんじゃ豆乳甜甜圈在店門口吃完再走，市場請大家不要邊走邊吃</p>
-          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=錦市場" target="_blank" rel="noopener">錦市場</a><a class="lk story" href="#s-nishiki">📖 錦市場的故事</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=三木鶏卵+錦市場" target="_blank" rel="noopener">三木鶏卵</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=こんなもんじゃ+錦市場" target="_blank" rel="noopener">こんなもんじゃ</a></div></div></div>
+        <div class="card hot reveal"><div class="t zh">午餐</div><div><h3>錦市場吃午餐（逛到 15:30）</h3><p>年底錦市場擠滿買年菜的人，很有過年氣氛。三木鶏卵玉子燒、こんなもんじゃ豆乳甜甜圈在店門口吃完再走，市場請大家不要邊走邊吃。抹茶伴手禮：伊藤久右衛門錦高倉店（錦市場內，年底無休）抹茶餅乾、抹茶巧克力<span class="warn-line">⚠ 宇治抹茶大福要冷藏、期限只有 3 天，1/3 才回台灣來不及，不要買</span></p>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=錦市場" target="_blank" rel="noopener">錦市場</a><a class="lk story" href="#s-nishiki">📖 錦市場的故事</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=三木鶏卵+錦市場" target="_blank" rel="noopener">三木鶏卵</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=こんなもんじゃ+錦市場" target="_blank" rel="noopener">こんなもんじゃ</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=伊藤久右衛門+錦高倉店" target="_blank" rel="noopener">伊藤久右衛門</a></div></div></div>
         <div class="card reveal"><div class="t">15:30</div><div><h3>寺町京極商店街 → 先斗町・鴨川</h3><p>錦市場出口就是有頂棚的商店街，藥妝伴手禮慢慢逛；再走 5 分鐘到先斗町小巷和鴨川，傍晚燈亮起來最漂亮</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=寺町京極商店街" target="_blank" rel="noopener">寺町京極</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=先斗町" target="_blank" rel="noopener">先斗町</a></div></div></div>
         <div class="card hot reveal"><div class="t">17:00</div><div><h3>晚餐：麺屋優光 河原町<span class="flame">🍜 貝類湯頭</span></h3><p>牡蠣、蛤蜊、蜆熬的貝湯拉麵，清爽不膩，錦市場吃一輪小吃後剛好。在四條河原町、高島屋旁邊，營業到深夜不用趕。備案：本家第一旭 三條河原町店（京都老字號醬油豚骨，份量大、可能要排）。吃完從祇園四條站搭京阪回大阪，19:00 前到本町，不用趕末班車</p>
@@ -748,7 +761,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       <div class="ch-head reveal">
         <div class="place">初詣</div>
         <h2>初詣＋悠閒日</h2>
-        <p class="lede">新年第一天初詣跑兩間：09:00 住吉大社、11:30 難波八阪神社大獅子，午餐吃和牛壽喜燒黑野，下午 HARUKAS 300 看夕陽，晚餐大阪燒視胃口決定。體力不夠或睡過頭可只選一個，只去難波八阪神社輕鬆版即可。</p>
+        <p class="lede">新年第一天初詣跑兩間：09:00 住吉大社、11:30 難波八阪神社大獅子，午餐吃和牛壽喜燒黑野，下午 HARUKAS 300 看夕陽，晚餐回道頓堀吃神座拉麵。體力不夠或睡過頭可只選一個，只去難波八阪神社輕鬆版即可。</p>
         <div class="wx" hidden></div>
       </div>
       <div class="cards">
@@ -760,9 +773,8 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=和牛すき焼き+黒野+ウラなんば本店" target="_blank" rel="noopener">黒野 ウラなんば本店</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=しゃぶ笑+なんばグランド花月店" target="_blank" rel="noopener">備案しゃぶ笑</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=金龍ラーメン+難波千日前店" target="_blank" rel="noopener">備案金龍</a></div></div></div>
         <div class="card hot reveal"><div class="t">15:30</div><div><h3>阿倍野 HARUKAS 300<span class="flame">🌃 周遊券三選之一</span></h3><p>關西樂享周遊券入場。展望台元旦有開（樓下近鐵百貨休息），15:30–16:30 上去看夕陽轉夜景，下來再回道頓堀吃晚餐。難波搭御堂筋線到天王寺只要幾站，很順</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=あべのハルカス300" target="_blank" rel="noopener">HARUKAS 300</a></div></div></div>
-        <div class="card hot reveal"><div class="t zh">1/1 晚餐</div><div><h3>大阪燒：美津の / 福太郎<span class="flame">🔥 排隊名店</span></h3><p>視胃口決定：午餐壽喜燒吃飽的話，晚餐可能吃不下大阪燒，吃得下再去道頓堀・千日前一帶排美津の或福太郎<span class="warn-line">⚠ 美津の／福太郎元旦營業尚未確認，出發前查店家公告</span></p>
-          <div class="why"><span class="lbl">推薦理由</span>Retty 2026 年版「なんば・心斎橋 行列お好み焼き」整理裡，兩家都在網友推薦的排隊名店之列。<a href="https://retty.me/theme/100002201/" target="_blank" rel="noopener">看 Retty 原文 ↗</a></div>
-          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=美津の+道頓堀" target="_blank" rel="noopener">美津の</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=福太郎+千日前" target="_blank" rel="noopener">福太郎</a></div></div></div>
+        <div class="card hot reveal"><div class="t zh">1/1 晚餐</div><div><h3>拉麵：神座道頓堀本店<span class="flame">🍜 備案一蘭別館</span></h3><p>HARUKAS 下來回道頓堀吃神座，招牌白菜拉麵湯頭清甜，午餐壽喜燒吃飽也還吃得下。備案：一蘭道頓堀店別館（24 小時）<span class="warn-line">⚠ 原本排的美津の、福太郎大阪燒 1/1 都公休，所以改吃拉麵；神座今年年末公告尚未公布，去年 1/1 正常營業，出發前再確認。注意一蘭道頓堀本館已結束營業，要去別館</span></p>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=神座+道頓堀本店" target="_blank" rel="noopener">神座道頓堀本店</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=一蘭+道頓堀店別館" target="_blank" rel="noopener">備案一蘭別館</a></div></div></div>
       </div>
     </div>
   </section>
@@ -804,7 +816,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <div class="wx" hidden></div>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="t">07:30</div><div><h3>退房出發</h3><p>行李前一晚先收好</p><span class="warn-line" style="color:var(--muted)">早餐：神戶機場 T2 只有咖啡店和貴賓室，餐點選擇少。前一晚在超商買好，或出發前在飯店附近吃。</span>
+        <div class="card reveal"><div class="t">07:30</div><div><h3>退房出發</h3><p>行李前一晚先收好</p><span class="warn-line" style="color:var(--muted)">早餐不用特別排：飯店附近或便利商店簡單吃就好。神戶機場第二航廈吃的很少（出境後 Golden Cup 神戶SORA 喫茶店 9:00 開、出境前二樓六甲牧場咖啡），星宇有飛機餐，不用留太多時間在機場吃飯。</span>
           <div class="links"><a class="lk" href="#rt-ukb" data-open="rt-ukb">🚃 怎麼去 T2</a></div></div></div>
         <div class="card reveal"><div class="t">~09:00</div><div><h3>抵達三宮 → 前往 T2</h3><p>國際線在第 2 航廈。從三宮可以直接搭神姫巴士到「T2 のりば」（¥340），或搭 Port Liner 到神戶空港站，再走到 T2</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=神戸空港+第2ターミナル" target="_blank" rel="noopener">神戶機場 T2</a><a class="lk src" href="https://www.city.kobe.lg.jp/a74227/836427568947.html" target="_blank" rel="noopener">神戶市 交通資訊</a></div></div></div>
@@ -877,6 +889,40 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=東急ステイ大阪本町&amp;destination=神戸空港+第2ターミナル&amp;travelmode=transit" target="_blank" rel="noopener">🧭 Google 地圖導航</a>
       </div>
     </details>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="ch-head reveal">
+      <div class="place">買い物</div>
+      <h2>想買清單</h2>
+      <p class="lede">看到想買的先丟進來，逛街時照著找。</p>
+    </div>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/cezanne-cheek-02.svg" alt="CEZANNE cheek brush 02 腮紅" loading="lazy">
+        <div class="info">
+          <h3>CEZANNE cheek brush 02 腮紅</h3>
+          <p>自然血色感的粉嫩色，附小刷子</p>
+          <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dior-sequin-954.svg" alt="Dior ルージュ ディオール シークイン リキッド デュオ #954" loading="lazy">
+        <div class="info">
+          <h3>Dior シークイン リキッド デュオ #954 シナモン</h3>
+          <p>幫朋友買。ホリデーコレクション2026限定品，玫瑰粉色；官網標示 #954 為官方線上數量限定色，專櫃可能沒有，先問櫃姐。<a href="https://www.dior.com/ja_jp/beauty/products/%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5-%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB-%E3%82%B7%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%B3-%E3%83%AA%E3%82%AD%E3%83%83%E3%83%89-%E3%83%87%E3%83%A5%E3%82%AA-%E3%83%9B%E3%83%AA%E3%83%87%E3%83%BC-%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-2026-%E9%99%90%E5%AE%9A%E5%93%81-E000002219.html" target="_blank" rel="noopener">官網連結</a></p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/cezanne-highlight-02.svg" alt="CEZANNE トーンフィルターハイライト 02 提亮" loading="lazy">
+        <div class="info">
+          <h3>CEZANNE 提亮 2 號</h3>
+          <p>幫朋友買 x1。トーンフィルターハイライト 02</p>
+          <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="tips" id="tips">
