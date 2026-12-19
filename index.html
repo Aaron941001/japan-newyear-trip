@@ -473,6 +473,9 @@ html.story-open, html.story-open body { overflow: hidden; }
 /* shopping wishlist */
 .shop { padding: 56px 0 8px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: #f2a7bb; }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.shop-cat { margin: 28px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--c1); display: flex; align-items: center; gap: 12px; }
+.shop-cat::after { content: ""; flex: 1; height: 1px; background: var(--glass-line); }
+.shop-cat:first-of-type { margin-top: 8px; }
 .shop-card { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); overflow: hidden; transition: transform .35s, border-color .35s; }
 @media (hover: hover) { .shop-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c1) 60%, transparent); } }
 .shop-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
@@ -670,8 +673,8 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <div class="card reveal"><div class="t">~14:30</div><div><h3>飯店放行李</h3><p>東急 Stay 大阪本町先寄放行李（15:00 入住），順便請櫃台幫忙打電話訂今晚 18:30 吉次 2 位</p></div></div>
         <div class="card hot reveal"><div class="t">15:00</div><div><h3>午餐：鶏Soba 座銀 にぼし店<span class="flame">🍜 只有今天能吃</span></h3><p>南船場 3-9-6，從飯店步行約 10 分鐘。招牌雞白湯加炸牛蒡，濃厚像濃湯<span class="warn-line">⚠ 12/30–1/3 休業，這趟只有 12/29 吃得到。不加飯、不加點，留胃口給晚上的牛舌</span></p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=鶏Soba+座銀+にぼし店" target="_blank" rel="noopener">鶏Soba 座銀 にぼし店</a></div></div></div>
-        <div class="card reveal"><div class="t">16:00</div><div><h3>心齋橋筋・Chiikawa Land PARCO</h3><p>吃完座銀往南逛心齋橋筋商店街和 PARCO 的吉伊卡哇店，再去吃晚餐</p>
-          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=道頓堀" target="_blank" rel="noopener">道頓堀</a><a class="lk story" href="#s-dotonbori">📖 道頓堀的故事</a></div></div></div>
+        <div class="card reveal"><div class="t">16:00</div><div><h3>心齋橋筋・Chiikawa Land PARCO・ポケモンセンターオーサカDX</h3><p>吃完座銀往南逛心齋橋筋商店街、PARCO 的吉伊卡哇店，再到同區的大丸心齋橋店本館 9F 逛寶可夢中心 DX（10:00–20:00，心齋橋站 4 號出口地下直結），再去吃晚餐<span class="warn-line">⚠ 寶可夢咖啡要事前網路預約，沒預約就只逛商店；1/1–1/2 大丸休館，所以 12/29 去最順</span></p>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=道頓堀" target="_blank" rel="noopener">道頓堀</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=ポケモンセンターオーサカDX+大丸心斎橋店" target="_blank" rel="noopener">寶可夢中心 DX</a><a class="lk story" href="#s-dotonbori">📖 道頓堀的故事</a></div></div></div>
         <div class="card hot reveal"><div class="t">18:30</div><div><h3>晚餐：牛たん炭焼 YOSHIJI 心齋橋店<span class="flame">🥩 先訂位</span></h3><p>炭烤牛舌。心齋橋站 6 號出口走路約 3 分鐘，從飯店散步過去就到；平日 18:00 開門，12/29 有營業（心齋橋店 12/31–1/3 休業）<span class="warn-line">⚠ 只能電話訂位：06-6121-6966。放行李時請飯店櫃台幫忙打，或 18:00 開門直接到店（訂 18:30，消化一下座銀）</span></p>
           <div class="why"><span class="lbl">備案</span>YOSHIJI 沒位或沒開，就去<b>牛たん炭焼 利久 エキマルシェ大阪店</b>（大阪站，11:00–23:00）。從心齋橋搭御堂筋線到梅田約 8 分鐘。<a href="https://gurunavi.com/ja/kbpf900/rev/rst" target="_blank" rel="noopener">利久 營業資訊 ↗</a></div>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=牛たん炭焼+YOSHIJI+心斎橋店" target="_blank" rel="noopener">YOSHIJI</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=牛たん炭焼+利久+エキマルシェ大阪店" target="_blank" rel="noopener">利久（備案）</a><a class="lk src" href="https://r.gnavi.co.jp/e5pp3e4k0000/" target="_blank" rel="noopener">YOSHIJI 營業時間</a></div></div></div>
@@ -897,6 +900,7 @@ footer small { letter-spacing: .3em; font-size: 12px; }
       <h2>想買清單</h2>
       <p class="lede">看到想買的先丟進來，逛街時照著找。</p>
     </div>
+    <h3 class="shop-cat reveal">💄 彩妝保養</h3>
     <div class="shop-grid">
       <div class="shop-card reveal">
         <img src="img/cezanne-cheek-02.svg" alt="CEZANNE cheek brush 02 腮紅" loading="lazy">
@@ -910,8 +914,8 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <img src="img/dior-sequin-954.svg" alt="Dior ルージュ ディオール シークイン リキッド デュオ #954" loading="lazy">
         <div class="info">
           <h3>Dior シークイン リキッド デュオ #954 シナモン</h3>
-          <p>幫朋友買。ホリデーコレクション2026限定品，玫瑰粉色；官網標示 #954 為官方線上數量限定色，專櫃可能沒有，先問櫃姐。<a href="https://www.dior.com/ja_jp/beauty/products/%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5-%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB-%E3%82%B7%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%B3-%E3%83%AA%E3%82%AD%E3%83%83%E3%83%89-%E3%83%87%E3%83%A5%E3%82%AA-%E3%83%9B%E3%83%AA%E3%83%87%E3%83%BC-%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-2026-%E9%99%90%E5%AE%9A%E5%93%81-E000002219.html" target="_blank" rel="noopener">官網連結</a></p>
-          <span class="where">🛍 百貨專櫃</span>
+          <p>幫朋友買。ホリデーコレクション2026限定品，玫瑰粉色，¥6,930；日本為官網限定色，專櫃沒有賣，要走官網訂、寄飯店（先跟飯店確認收包裹）。<a href="https://www.dior.com/ja_jp/beauty/products/%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5-%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB-%E3%82%B7%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%B3-%E3%83%AA%E3%82%AD%E3%83%83%E3%83%89-%E3%83%87%E3%83%A5%E3%82%AA-%E3%83%9B%E3%83%AA%E3%83%87%E3%83%BC-%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-2026-%E9%99%90%E5%AE%9A%E5%93%81-E000002219.html" target="_blank" rel="noopener">官網連結</a></p>
+          <span class="where">🌐 官網限定</span>
         </div>
       </div>
       <div class="shop-card reveal">
@@ -920,6 +924,205 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <h3>CEZANNE 提亮 2 號</h3>
           <p>幫朋友買 x1。トーンフィルターハイライト 02</p>
           <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/cle-de-peau-mattifying-veil.svg" alt="Clé de Peau Beauté 肌膚之鑰霧面款隔離" loading="lazy">
+        <div class="info">
+          <h3>肌膚之鑰 霧面款隔離</h3>
+          <p>Clé de Peau Beauté ヴォワールマティフィアンリサン（Pore-Refining Mattifying Veil）SPF25 PA++，修飾毛孔的霧面款（左邊那瓶，別拿成亮面款）。12/29 大丸心齋橋 1F 試色（百貨 1/1–1/2 休館）</p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/fujiko-ponpon.svg" alt="Fujiko 乾洗髮粉 ポンポンパウダー" loading="lazy">
+        <div class="info">
+          <h3>Fujiko 乾洗髮粉</h3>
+          <p>Fujiko ポンポンパウダー，油頭救星，撲一撲髮根蓬鬆</p>
+          <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/cezanne-seamless-powder.svg" alt="CEZANNE シームレスカバーパウダー 毛穴カバー蜜粉" loading="lazy">
+        <div class="info">
+          <h3>CEZANNE 毛穴カバー蜜粉</h3>
+          <p>シームレスカバーパウダー，橘色優先（01 フォギーベージュ），粉色 02 メロウルーセント也可；很難買，看到先拿</p>
+          <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/biore-deep-clay.svg" alt="Biore おうちdeエステ ディープクレイ洗顔" loading="lazy">
+        <div class="info">
+          <h3>Biore 角栓崩壞洗面乳</h3>
+          <p>おうちdeエステ ディープクレイ洗顔 180g，隠れ角栓自己崩壞、去黑頭；熱賣品薄，看到先拿</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/canmake-clear-veil.svg" alt="CANMAKE Clear Veil Setting Powder 小白餅 01" loading="lazy">
+        <div class="info">
+          <h3>CANMAKE 小白餅 01</h3>
+          <p>クリアヴェールセッティングパウダー 01 ミスティッククリア，¥1,078，透明定妝蜜粉，很難找</p>
+          <span class="where">🛍 藥妝店／Loft</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/guerlain-parure-gold.svg" alt="Guerlain 嬌蘭24K金粉餅 Parure Gold" loading="lazy">
+        <div class="info">
+          <h3>嬌蘭24K金粉餅</h3>
+          <p>Guerlain パリュール ゴールド スキン コントロール コンパクト，色號先備註第二白（1N一帶），現場試色再決定。12/29 大丸心齋橋 1F 試色（百貨 1/1–1/2 休館）</p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dior-backstage-glow-002.svg" alt="Dior バックステージ グロウ マキシマイザー パレット 002" loading="lazy">
+        <div class="info">
+          <h3>Dior 後台高光腮紅盤 002</h3>
+          <p>バックステージ グロウ マキシマイザー パレット 002 フロステッド オパール グロウ，粉紫藍冷色調四色高光，¥6,930。12/29 大丸心齋橋 1F 試色（百貨 1/1–1/2 休館）</p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/chanel-1957.svg" alt="CHANEL レ ゼクスクルジフ 1957 オードゥ パルファム 75ml" loading="lazy">
+        <div class="info">
+          <h3>CHANEL 1957 香水 75ml</h3>
+          <p>レ ゼクスクルジフ ドゥ シャネル 1957 オードゥ パルファム，乾淨低調的肌膚香（白麝香）；日本可能只有200ml ¥71,500、75ml不確定，12/29大丸心齋橋1F問75ml</p>
+          <span class="where">🛍 百貨專櫃</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">💊 保健</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/feat-bright-c.svg" alt="feat. Bright C 維他命膠囊" loading="lazy">
+        <div class="info">
+          <h3>feat. Bright C 維他命膠囊</h3>
+          <p>「飲む透明感」維他命＆美容油膠囊，60粒，約¥3,132，一天1–2粒</p>
+          <span class="where">🛍 藥妝店／@cosme</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dhc-carnitine.svg" alt="DHC カルニチン 左旋肉鹼 60日分" loading="lazy">
+        <div class="info">
+          <h3>DHC カルニチン 左旋肉鹼 60日</h3>
+          <p>消水腫備註；L-カルニチン750mg＋維他命B1，一日5粒，代謝／燃燒系（圖為30日包裝，買60日）</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dhc-bulgarian-rose.svg" alt="DHC 香るブルガリアンローズカプセル 玫瑰體香膠囊 20日分" loading="lazy">
+        <div class="info">
+          <h3>DHC 玫瑰體香膠囊 20日</h3>
+          <p>香るブルガリアンローズカプセル，天然大馬士革玫瑰，40粒，一日2粒（圖為30日包裝，買20日）</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dhc-zinc.svg" alt="DHC 亜鉛 鋅 60日分" loading="lazy">
+        <div class="info">
+          <h3>DHC 亜鉛 鋅 60日</h3>
+          <p>防掉髮備註；鋅15mg＋鉻＋硒，一日1粒，頭髮／皮膚／指甲保養（圖為30日包裝，買60日）</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dhc-biotin.svg" alt="DHC 持続型ビオチン 生物素 500μg" loading="lazy">
+        <div class="info">
+          <h3>DHC 持続型ビオチン 生物素</h3>
+          <p>生物素500μg緩釋型，一日1粒，頭髮變粗、指甲變硬備註</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">🧴 日用品</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/hamigakido-toothpaste.svg" alt="齒磨殿堂 HAMIGAKIDO 美白牙膏" loading="lazy">
+        <div class="info">
+          <h3>齒磨殿堂 美白牙膏</h3>
+          <p>HAMIGAKIDO 藥用美白牙膏（白）／口氣護理 PREMIUM（息，綠色）</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">💊 藥物</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/perack-t.svg" alt="ペラックT錠a 喉嚨痛藥" loading="lazy">
+        <div class="info">
+          <h3>ペラックT錠a 喉嚨痛藥 18錠</h3>
+          <p>第一三共，喉嚨痛／扁桃腺發炎用，不含嗜睡成分</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/ohta-isan.svg" alt="太田胃散〈分包〉48包" loading="lazy">
+        <div class="info">
+          <h3>太田胃散〈分包〉48包</h3>
+          <p>芳香性健胃消化藥，胃不舒服、火燒心、喝太多時用，分包好攜帶</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/panshiron-01plus.svg" alt="パンシロン01プラス 胃腸藥 48包" loading="lazy">
+        <div class="info">
+          <h3>パンシロン01プラス 胃腸藥 48包</h3>
+          <p>ロート製薬複合胃腸藥，吃太飽、脹氣、胃食道逆流用</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/lulu-a-premium.svg" alt="ルルAプレミアム 綜合感冒藥 90錠" loading="lazy">
+        <div class="info">
+          <h3>ルルAプレミアム 綜合感冒藥 90錠</h3>
+          <p>第一三共，感冒初期用，喉嚨痛、發燒、鼻水、咳嗽等綜合症狀</p>
+          <span class="where">🛍 藥妝店</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">🍬 伴手禮</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/tsukigesho.svg" alt="月化粧 みるく饅頭" loading="lazy">
+        <div class="info">
+          <h3>月化粧 みるく饅頭</h3>
+          <p>青木松風庵大阪名產，牛奶白餡饅頭，現場吃一顆，另有伊右衛門抹茶版</p>
+          <span class="where">🛍 大阪車站／百貨伴手禮區</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/karafuneya-matcha-cookie.svg" alt="からふね屋珈琲店監修 京都お濃い抹茶わらびもちパフェサンドクッキー" loading="lazy">
+        <div class="info">
+          <h3>からふね屋 抹茶蕨餅夾心餅乾</h3>
+          <p>京都お濃い抹茶わらびもちパフェサンドクッキー，京都車站伴手禮區；12/30不經京都車站，河原町／錦市場看看有沒有</p>
+          <span class="where">🛍 京都車站伴手禮區</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="shop-cat reveal">🍜☕ 想吃想喝</h3>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <img src="img/starbucks-joyful-medley.svg" alt="Starbucks ジョイフルメドレー ティーラテ Joyful Medley Tea Latte" loading="lazy">
+        <div class="info">
+          <h3>ジョイフルメドレー ティーラテ</h3>
+          <p>Joyful Medley Tea Latte（Hot），季節限定、很容易售完，看到先點</p>
+          <span class="where">☕ 星巴克</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/seven-asari-wakame-ramen.svg" alt="7プレミアム わかめたくさん あさりだし塩ラーメン" loading="lazy">
+        <div class="info">
+          <h3>わかめたくさん あさりだし塩ラーメン</h3>
+          <p>蛤蜊海帶泡麵，日本7-Eleven限定（7プレミアム），¥181，海帶滿滿、乾燥蛤蜊可帶回台灣</p>
+          <span class="where">🍜 7-Eleven</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/lawson-doramocchi.svg" alt="Lawson どらもっち あんこ＆ホイップ" loading="lazy">
+        <div class="info">
+          <h3>どらもっち あんこ＆ホイップ</h3>
+          <p>銅鑼燒，¥214，要冷藏、期限短，回台灣前在機場／市區買</p>
+          <span class="where">🍡 Lawson</span>
         </div>
       </div>
     </div>
