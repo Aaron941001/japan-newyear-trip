@@ -471,18 +471,37 @@ html.story-open, html.story-open body { overflow: hidden; }
 
 
 /* shopping wishlist */
-.shop { padding: 56px 0 8px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: #f2a7bb; }
-.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.shop-cat { margin: 28px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--c1); display: flex; align-items: center; gap: 12px; }
-.shop-cat::after { content: ""; flex: 1; height: 1px; background: var(--glass-line); }
-.shop-cat:first-of-type { margin-top: 8px; }
-.shop-card { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); overflow: hidden; transition: transform .35s, border-color .35s; }
-@media (hover: hover) { .shop-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c1) 60%, transparent); } }
-.shop-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.shop-card .info { padding: 14px 16px 16px; }
-.shop-card h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
-.shop-card p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
-.shop-card .where { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--c1); background: rgba(242,167,187,.14); border: 1px solid rgba(242,167,187,.4); padding: 2px 10px; border-radius: 999px; }
+.shop { padding: 64px 0 16px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: #f2a7bb; --c2: #e88ca5; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; align-items: stretch; }
+.shop-cat { margin: 44px 0 18px; font-size: 17px; font-weight: 700; letter-spacing: .14em; color: var(--ink); display: flex; align-items: center; gap: 14px; }
+.shop-cat::before { content: ""; width: 4px; height: 20px; border-radius: 999px; background: linear-gradient(180deg, var(--c1), var(--c2)); box-shadow: 0 0 12px rgba(242,167,187,.55); flex: 0 0 auto; }
+.shop-cat::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(242,167,187,.45), var(--glass-line) 55%, transparent); }
+.shop-cat:first-of-type { margin-top: 14px; }
+.shop-card { display: flex; flex-direction: column; border-radius: 20px; background: linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.035) 55%); border: 1px solid var(--glass-line); overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.28); transition: transform .35s, border-color .35s, box-shadow .35s; }
+@media (hover: hover) {
+  .shop-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c1) 60%, transparent); box-shadow: 0 18px 38px rgba(0,0,0,.38), 0 0 0 1px rgba(242,167,187,.15); }
+  .shop-card:hover img { transform: scale(1.04); }
+}
+.shop-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: rgba(255,255,255,.06); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.shop-card .info { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.shop-card h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: .01em; }
+.shop-card p { margin: 6px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.shop-card .where { align-self: flex-start; display: inline-block; margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--c1); background: rgba(242,167,187,.14); border: 1px solid rgba(242,167,187,.4); padding: 3px 12px; border-radius: 999px; }
+@media (max-width: 720px) {
+  .shop { padding: 48px 0 12px; }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .shop-cat { margin: 36px 0 14px; font-size: 16px; }
+  .shop-card { border-radius: 16px; }
+  .shop-card img { aspect-ratio: 1; }
+  .shop-card .info { padding: 12px 13px 14px; }
+  .shop-card h3 { font-size: 14.5px; }
+  .shop-card p { font-size: 12.5px; line-height: 1.6; }
+  .shop-card .where { font-size: 11px; padding: 2px 9px; }
+}
+@media (max-width: 380px) {
+  .shop-grid { grid-template-columns: 1fr; }
+  .shop-card img { aspect-ratio: 16 / 10; }
+}
 
 /* notices */
 .tips { padding: 56px 0 24px; border-top: 1px solid var(--glass-line); scroll-margin-top: 56px; --c1: var(--gold); }
@@ -748,7 +767,9 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <div class="card hot reveal"><div class="t">15:30</div><div><h3>梅田藍天大廈 空中庭園展望台<span class="flame">🌇 周遊券三選之一</span></h3><p>15:30 前往，關西樂享周遊券 17:00 前入場免費，15:30–16:30 在展望台看夕陽。展望台全年無休</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=梅田スカイビル+空中庭園展望台" target="_blank" rel="noopener">空中庭園</a></div></div></div>
         <div class="card reveal"><div class="t">17:00</div><div><h3>回飯店休息</h3><p>16:30 從展望台下樓，梅田搭御堂筋線到本町 4 站，約 17:00 回飯店。放好戰利品、補眠一下，晚上要撐到半夜</p></div></div>
-        <div class="card hot reveal"><div class="t">18:00</div><div><h3>晚餐：手打ちそば 星（道頓堀）<span class="flame">🎍 年越蕎麥</span></h3><p>食べログ百名店手打蕎麥，天鴨南蠻是招牌。18:00 到店排隊，吃完散步去戎橋跨年。備案：総本家浪花そば心斎橋本店（店大不用排，鴨蕎麥鍋）</p></div></div>
+        <div class="card hot reveal"><div class="t">18:00</div><div><h3>晚餐：手打ちそば 星（道頓堀）<span class="flame">🎍 年越蕎麥</span></h3><p>食べログ百名店手打蕎麥，天鴨南蠻是招牌。18:00 到店排隊，吃完散步去戎橋跨年。備案：総本家浪花そば心斎橋本店（店大不用排，鴨蕎麥鍋）</p>
+          <div class="why"><span class="lbl">保底備案</span>排不到蕎麥、或跨年後想吃宵夜：<b>ラー麺ずんどう屋 心斎橋店（鈍屋拉麵）</b>，心斎橋筋1-5-7，24 小時營業。濃厚豚骨，背脂選少或普通，桌上有免費辣高菜，點餐機有中文。不取代既定餐廳，純保底。</div>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=ラー麺ずんどう屋+心斎橋店" target="_blank" rel="noopener">鈍屋拉麵心齋橋店</a></div></div></div>
         <div class="card hot reveal"><div class="t">00:00</div><div><h3>道頓堀・戎橋跨年（方案 A）<span class="flame">🎆 已定案</span></h3><p>沒有官方倒數活動，人潮擠在戎橋一帶一起倒數。離飯店近，跨完走路回本町睡覺，1/1 初詣和 1/2 環球都不受影響</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=戎橋+道頓堀" target="_blank" rel="noopener">戎橋</a><a class="lk story" href="#s-dotonbori">📖 道頓堀的故事</a></div></div></div>
       </div>
@@ -801,6 +822,8 @@ footer small { letter-spacing: .3em; font-size: 12px; }
         <div class="card hot reveal"><div class="t zh">午餐</div><div><h3>キノピオ・カフェ（奇諾比奧咖啡店）<span class="flame">🍄 領整理券</span></h3><p>菜色都是遊戲角色，不能事先預約，靠入園後領的整理券入店；領不到就改吃園區其他餐廳</p>
           <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=キノピオ・カフェ+USJ" target="_blank" rel="noopener">キノピオ・カフェ</a></div></div></div>
         <div class="card reveal"><div class="t zh">下午</div><div><h3>哈利波特區・其他園區慢慢逛</h3><p>耀西冒險是慢速遊園車，不刺激；鷹馬飛行是小型家庭雲霄飛車，不敢坐就跳過</p></div></div>
+        <div class="card hot reveal"><div class="t">19:30</div><div><h3>晚餐：しゃぶ禅 梅田店<span class="flame">🥩 和牛吃到飽</span></h3><p>和牛涮涮鍋／壽喜燒吃到飽：國產牛 ¥7,700、黑毛和牛肩ロース ¥9,300／人。堂島 1-6-20 堂島アバンザ B1F，西梅田站步行約 2 分鐘，官網 1/2 營業 16:00–22:00<span class="warn-line">✅ 已訂位 19:30 2人；如需取消提前2天</span></p>
+          <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=しゃぶ禅+梅田店" target="_blank" rel="noopener">しゃぶ禅 梅田店</a></div></div></div>
       </div>
       <div class="callout reveal"><b>票券狀態：</b>KKday 組合已買（門票＋任天堂 12:00 保證入場＋關西樂享周遊券三選：Wonder Cruise、梅田藍天大廈、HARUKAS 300）。不用再買門票或快速通關，憑證 QR Code 存好就好。</div>
     </div>
@@ -990,6 +1013,22 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <span class="where">🛍 百貨專櫃</span>
         </div>
       </div>
+      <div class="shop-card reveal">
+        <img src="img/chanel-rouge-duo-188.svg" alt="CHANEL ル ルージュ デュオ ウルトラ トゥニュ 188 キャラメル ベージュ" loading="lazy">
+        <div class="info">
+          <h3>CHANEL 雙頭唇釉 188</h3>
+          <p>ル ルージュ デュオ ウルトラ トゥニュ 188 キャラメル ベージュ（超炫耀持色唇萃 188 焦糖慕斯），日本 ¥6,490 退稅約 ¥5,900／約 NT$1,210，台灣 NT$1,700 官網售罄；熱門色可能缺貨。12/29 大丸心齋橋 1F CHANEL 專櫃試色（百貨 1/1–1/2 休館）</p>
+          <span class="where">🛍 CHANEL專櫃</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/dior-clair-d-lune-necklace.svg" alt="Dior Clair D Lune 項鍊 銀色" loading="lazy">
+        <div class="info">
+          <h3>Dior Clair D Lune 項鍊 銀色</h3>
+          <p>銀色飾面金屬和閃耀水晶，CD 吊飾，編號 N3523WOMZI_D009。價格未官方核實（估台灣 NT$17,500／日本 ¥74,000 退稅約 NT$13,800），12/29 House of Dior 心齋橋現場確認價格與有無貨</p>
+          <span class="where">🛍 Dior 精品店</span>
+        </div>
+      </div>
     </div>
     <h3 class="shop-cat reveal">💊 保健</h3>
     <div class="shop-grid">
@@ -1096,6 +1135,14 @@ footer small { letter-spacing: .3em; font-size: 12px; }
           <h3>からふね屋 抹茶蕨餅夾心餅乾</h3>
           <p>京都お濃い抹茶わらびもちパフェサンドクッキー，京都車站伴手禮區；12/30不經京都車站，河原町／錦市場看看有沒有</p>
           <span class="where">🛍 京都車站伴手禮區</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <img src="img/jagapokkuru.svg" alt="カルビー じゃがポックル 薯條三兄弟" loading="lazy">
+        <div class="info">
+          <h3>じゃがポックル 薯條三兄弟</h3>
+          <p>カルビー北海道薯條三兄弟，弟弟要吃的</p>
+          <span class="where">🛍 機場／伴手禮店</span>
         </div>
       </div>
     </div>
